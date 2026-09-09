@@ -4,9 +4,22 @@ Build a feature end to end without intermediate approvals. You give the ask and 
 autobuild decides *how* it gets built, expands scope when a discovery blocks the ask, and stops only
 when an independent judge says the original ask is satisfied.
 
-**Built from the harness's own primitives and nothing else** — subagents, worktree isolation, the
-task list, and git. No CLI, no state file, no hooks, no lock directory. See *Rule zero* below; that
-constraint is the design, not an aesthetic.
+**Built from the harness's own primitives** — subagents, per-unit git worktrees, the task list, git,
+authored workflow scripts under `workflows/`, and two gate scripts under `scripts/`. No CLI, no shared
+state file, no hooks, no lock directory. See *Rule zero* below; that constraint is the design, not an
+aesthetic.
+
+**Three skills, one per stage** (2026-08-18): `autobuild:design` turns a discussion into a handoff,
+`autobuild` builds it, and `autobuild:review` reviews the result — and `autobuild` **calls review as a
+mandatory stage of every run**, so a unit that never reached review is incomplete rather than passed.
+The stage names and the skill names differ; the mapping is in
+`docs/PARKED-2026-08-17-suite-direction-v2.md` §10, along with why renaming was dropped.
+
+> **v2 refactor in progress (2026-08-17).** Target: a suite with one skill per SDLC stage —
+> requirements, builder, multi-lens peer review — driven by the workflow scripts, with hooks
+> permanently gone and guards calibrated never to block a working agent. Commit `d04fa61`'s "prose
+> and agents, nothing else" verdict is **reversed**; its hook deletion stands. Anchor document:
+> `docs/PARKED-2026-08-17-suite-direction-v2.md`.
 
 ## The workstream: discuss → design → build
 
@@ -150,6 +163,7 @@ git commands, unit cutting, subagent-claim checking and the final report stay in
 | `jobs/*.md` | the procedures, loaded on demand |
 | `agents/done-judge.md` | independent arbiter of "is the ask satisfied" (opus) |
 | `agents/skeptic.md` | attacks ONE claimed-passing criterion until it breaks (opus) |
+| `agents/criteria-verifier.md` | checks whether a unit's whole criteria set is jointly satisfiable BEFORE any implementer is dispatched (opus) |
 | `agents/requirements-challenger.md` | independent attack on an idea or claim (opus) |
 | `agents/implementer.md` | builds one unit in its own worktree (sonnet) |
 | `agents/scope-arbiter.md` | build / backlog / park (sonnet) |
@@ -157,6 +171,8 @@ git commands, unit cutting, subagent-claim checking and the final report stay in
 | `agents/scribe.md` | writes a document from content it is handed (sonnet) |
 | `agents/integrator.md` | serial cherry-pick forward in a throwaway worktree (sonnet) |
 | `agents/recon.md` | reconciles an interrupted run's note against git (sonnet) |
+| `agents/transcript-auditor.md` | adjudicates `process-audit-gate.sh` flags against an agent's own transcript — MEASURED tags with no evidence call, quotes grounded in nothing, first-person retrieval claims with no matching tool call (opus) |
+| `scripts/process-audit-gate.sh` | deterministic checks on an agent transcript: evidence-vs-delegation composition, quote grounding, first-person claims, cited-but-never-retrieved sources, retrieval channel, summary-vs-body qualifier drift, small-fetch-then-quoted |
 
 Standing verify lenses come from `pr-review-toolkit@claude-plugins-official`:
 `silent-failure-hunter` and `pr-test-analyzer`.
@@ -203,5 +219,5 @@ and it bounded runs at 5 blocks anyway.
 - **Plugin hook registration is cached at session start.** Nothing here registers hooks any more, but
   if one is ever added: adding or removing it takes effect only in *new* sessions, and a hook whose
   script is missing hard-blocks the matched tool rather than failing open.
-- **`claude plugin eval` is early access and unavailable on this account** (`claude plugin eval init`
+- **`claude plugin eval` is early access and may be unavailable on your account** (`claude plugin eval init`
   exits 1). When access lands, `--ablation with-without` gives a no-plugin baseline arm.

@@ -12,13 +12,13 @@ unbounded until a partition fills. This skill makes session-created Docker junk 
 becomes that.
 
 > *Real incident: a multi-arch buildx builder hoarded ~80G of cache over 5 weeks, and 38
-> retag-orphaned `<none>` images held ~70G — together ~90% of a 456G root partition. `docker system
-> df` was **blind** to the 80G because it lived in a volume attached to a running buildkit container.
-> Nothing scheduled ever pruned it.*
+> retag-orphaned `<none>` images held ~70G — together the large majority of a root partition.
+> `docker system df` was **blind** to the 80G because it lived in a volume attached to a running
+> buildkit container. Nothing scheduled ever pruned it.*
 
-**Assume the daemon is shared.** Other projects' containers may be live on the same host, and named
-volumes routinely hold real databases — so a pattern-matched delete can take out something nobody
-told you about. Check your own working agreement for a destructive-op rule before deleting anything.
+**Assume the daemon is shared.** A development machine's Docker daemon usually serves several live
+projects at once, and their named volumes may hold live databases. Read your own destructive-op
+safety rules before deleting anything.
 
 ## When to run
 

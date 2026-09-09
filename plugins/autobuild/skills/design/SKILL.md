@@ -51,6 +51,17 @@ List the factual claims this design **leans on** — up to 6. A table exists *an
 endpoint returns rows for a real input; a constant means what its comment says; a value is written by
 one component *and read by another*.
 
+**The cap bounds the probe batch, not the design's exposure.** A sentence written as settled design
+mechanics rather than surfaced as a claim never gets nominated for this list at all, and raising the
+cap does not catch a claim nobody nominated — that is self-selection, and it needs a different
+backstop than a bigger batch. The backstop lives downstream, in the challenger round: every sentence
+in the design that asserts something about existing code must carry an evidence tag (the same
+vocabulary Step 5's evidence section uses — `[MEASURED <date>]` / `[VERIFIED <date>]` /
+`[RESEARCH <date>]` / `[REASONED]`), and an untagged assertion is a **blocking defect** the challenger
+round is required to flag, whether or not the assertion turns out to be true. See
+`agents/requirements-challenger.md`. This step still does what it can do: batch what gets nominated
+and measure it before anyone designs against it.
+
 **Dispatch ONE `prober` (sonnet) with the whole batch** — never one agent per claim. It runs a real
 command for each and returns MEASURED / FALSE / UNVERIFIABLE with the command and its actual output.
 Batching is measured, not stylistic: three probe agents running one query each once cost 114k tokens,
@@ -64,6 +75,21 @@ A claim that comes back FALSE and invalidates the design as scoped is a `park`. 
 a phantom.
 
 Skip this step only if the design genuinely leans on nothing external — and say so.
+
+**Gate the prober's own transcript before trusting its MEASURED tags**, whenever the batch touched
+anything external (a URL, a paper, a spec page) rather than only this repo:
+
+```
+${CLAUDE_PLUGIN_ROOT}/scripts/process-audit-gate.sh --transcript <prober transcript.jsonl>
+```
+
+The transcript path is under this project's `subagents/` directory, named for the dispatch's agent
+id. A clean exit means nothing flagged; a non-zero exit names candidates — dispatch
+`transcript-auditor` to adjudicate them before folding a flagged MEASURED tag into the design. **This
+is wired at the orchestrator level, not inside the review loop script** — the loop's `agent()` calls
+return text, not a transcript path, so a workflow script has no handle to gate on. Skip this step
+for a probe batch that ran only local commands (queries, greps, file reads) — the failure mode this
+gate exists for is external retrieval, and a probe with no such call has nothing to gate.
 
 ## Step 4 — Run the adversarial loop
 
@@ -84,6 +110,20 @@ that does not tier down, and the cheap tier belongs on the probing and the writi
 Different lenses, deliberately — three agents with one lens converge on one objection and report it
 three times, which reads like corroboration and is not.
 
+**Tell every challenger the retrieval rule, in these words:** anything you will quote, tag MEASURED,
+or gate a finding on must come from raw bytes (`Bash` + `curl`/`wget`), never `WebFetch` — that tool
+summarizes through a small model and hands back its reconstruction, not the page. `WebFetch` is fine
+for orientation, never for evidence. The same brief also carries: challenge alone, never delegate a
+sub-question to another agent and relay its retrieval as your own; and never write "I fetched/read
+this myself" unless a tool call in that turn did it. *(Earned: a research fan-out on this project
+found every fabrication in a set of transcripts traced to `WebFetch`/`WebSearch`-only retrieval, and
+zero fabrications came from agents that used raw `curl` for anything load-bearing.)*
+
+**Run the same gate against each challenger's transcript** (`${CLAUDE_PLUGIN_ROOT}/scripts/process-audit-gate.sh
+--transcript <path>`) before folding a `[BLOCKER]`/`[REINVENT]` finding into the revision, whenever
+the round touched external sources. A flag does not mean discard the finding — it means dispatch
+`transcript-auditor` to adjudicate it first, the same as for the prober above.
+
 **Round 2 — revise, then re-attack.** Dispose of every blocking finding **explicitly**: incorporate
 it, or reject it with a reason. **No silent drops.** Then dispatch **one** challenger against the
 *revision*. A single round never re-examines its own fix, and live evidence from the retired loop
@@ -92,8 +132,14 @@ showed round 2 catching blockers *introduced* by round 1.
 **Round budget:** 2 rounds for something small, 3 by default, 4 for a whole system. Judge it from the
 ask the way autobuild judges its effort tier; a budget the user names always wins.
 
-**Stop when a round surfaces nothing new.** Hitting the cap instead means `BLOCKED`, not converged —
-those are different words and you do not get to use the nicer one.
+**Stop when a round surfaces nothing new.** An unconverged stop is `BLOCKED`, not converged — those are
+different words and you do not get to use the nicer one.
+
+**Never tell a challenger which round is its last, or that its verdict "decides" the run's final
+status.** This round budget is your own prose judgement, not the hard ceiling `review-loop.mjs`'s
+`maxRounds` enforces mechanically inside one call — a genuine `BLOCKED` finding is exactly the case
+for spending another round, not for ending on one. A challenger's verdict decides whether *this round*
+is dry or blocking. It never decides whether there is a next one.
 
 ### Grade findings at the right altitude
 

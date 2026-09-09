@@ -20,20 +20,29 @@ file holds the harness-specific traps.
 
 ## A hand-built test runner manufactures FALSE FAILURES
 
-**Trigger:** a bespoke way to run tests — a custom `docker run` with hand-specified mounts/env, a
-script wrapping the real harness, a worktree-pointed runner.
+**Trigger:** any bespoke way to run tests — a custom `docker run … pytest`, a script wrapping the
+real harness, a worktree-pointed runner — for a repo whose real harness you have not read.
 
-**Rule:** before trusting ANY failure it reports, run it against the **known-good baseline** — the
-unmodified branch point — and confirm it reproduces the *established* pass set. **A failure the
-baseline also shows is the runner, not your change.** Treat the runner as an instrument needing
-both-directions proof: it must execute YOUR code (positive control — a worktree-only marker test is
-collected) AND reproduce the clean baseline (negative control).
+**Rule:** prove the instrument BOTH ways before trusting one failure. Positive control: it collects
+a marker only your branch has (it runs YOUR code). Negative control: it reproduces the base
+branch's **established pass set** (it is not inventing failures). **A failure the baseline also
+shows is the runner, not your change.** Mount every tree the tests import from — not just `src` and
+`tests` — pass every database URL the conftests read, and use `--continue-on-collection-errors` so
+one broken module cannot mask the rest.
 
-**Why:** the real container/CI replicates more than you will — extra bind mounts, env vars, a warm
-DB, service links. A missing piece surfaces as a `FileNotFoundError`, a collection error, or an
-assertion failure that looks **exactly** like a regression in your change. One runner omitting two
-mounts manufactured 4 "failures" + 3 collection errors that a subagent then reported as the real
-baseline.
+**Why:** the real container/CI replicates more than you will. A missing piece surfaces as
+`ModuleNotFoundError`/`FileNotFoundError` at collection, and **one unimportable file aborts the
+entire run before a single test executes.**
+
+**Tells:** your "regressions" are all collection errors, or they vanish when you add a mount; a
+subagent reports the runner's output as the real baseline.
+
+**A missing mount can also be the REPO's bug, not yours — check which before reporting either.**
+Absence of a path in the real container is a finding about the project; absence only in your rig is
+a finding about your rig. *(2026-08-14: `.git` is mounted into no container, so ~45 tests shelling
+out to `git show <ref>:src/…` can never pass in one; three more import helpers from an unmounted
+`docs/`. Both were real project defects, confirmed by reproducing them in the project's own
+container — not artifacts of my runner.)*
 
 ## Suite gates compare against a SAME-SESSION base-branch run, never a recorded baseline
 
@@ -46,6 +55,20 @@ environment are provably unchanged in between.
 drift, other merges add/retire tests. One recorded baseline was wrong within hours and moved through
 three different figures in a single day for reasons unrelated to any branch under test. Gating on
 stale numbers either blocks a clean merge or waves through a real regression.
+
+## A test suite "hermetic" only because a service is unreachable goes live the day the service does
+
+**Trigger:** tests exercising code whose config points at a real network service that currently fails
+to resolve — especially right before or after deploying it.
+
+**Rule:** connection errors masquerade as isolation. Add an explicit guard — an autouse fixture
+pointing the service URL at an unresolvable sentinel like `http://name.invalid:9` and resetting any
+lazily-built client singleton per test. Tests that want the service install an explicit fake.
+**Treat "tests pass because the service is down" as a latent bug, not hermeticity.**
+
+**Tell:** cutting over to a live GPU arbiter made its hostname resolvable from the test container;
+the suite then silently submitted **real jobs** to the production arbiter, hung for the full
+lease-wait budget, and the killed run leaked test fixtures into the live database.
 
 ## A green test-harness / CI run doesn't prove real-target-environment behavior
 
@@ -66,14 +89,29 @@ the **right reason** (assertion failures, not harness/collection errors). Then i
 phase by phase, smallest correct change, one commit per phase with the phase named. Each phase is
 gated: its tests pass AND the pre-existing suite still passes.
 
-**Tell:** "tested after" passes just as green as "tested first," so the miss is invisible. Two
-non-trivial fixes shipped this way — the tests passed, but the spec was never encoded as failing
-tests before the change. **Write the red test first whenever the change has a stateable expected
-behaviour — including small patches.** The full Phase-0 harness is for non-trivial features; for a
-small patch, one failing test that pins the behaviour is the whole requirement. *(Scoped 2026-07-31:
-the old "write the red harness first even for small patches" removed the non-trivial-features scope
-this entry opens with, so the rule contradicted itself; the archive's incident was two non-trivial
-fixes.)*
+**Tell:** "tested after" passes just as green as "tested first," so the miss is invisible. **Write the
+red test first whenever the change has a stateable expected behaviour — including small patches**; the
+full Phase-0 harness is for non-trivial features, a small patch needs one failing test that pins the
+behaviour. *(Scoped 2026-07-31; archive.)*
+
+## A test that passes ALONE and in every subset you try is ORDER-DEPENDENT, not correct
+
+**Trigger:** an async DB/IO test you just wrote goes green in isolation and green in the targeted
+group you assembled to check it — so you stop.
+
+**Rule:** those two runs share a property the full suite does not: **your test ran early.** A
+session-scoped engine/pool/client bound to whichever event loop touched it first will work for
+whatever runs first and die later with `got Future attached to a different loop` (or an equivalent
+cross-loop/stale-handle error). Build the resource **inside the test's own loop** — function-scoped,
+pooling disabled, torn down at the end — or run the file **last** in a full-suite run before
+believing it.
+
+**The trap is that targeted verification cannot see it.** Alone: pass. With the sibling files you
+suspected: pass. After the 33 files that alphabetically precede it: fail. *(2026-08-05; archive.)*
+
+**Tell:** you reasoned about *why* it is safe instead of running it in the position it will actually
+occupy. **Cheapest check:** run the whole directory once, in order, before committing a new async
+DB test.
 
 ## Comparing a branch's suite to a base's — compare the COLLECTED count, not only pass/fail
 
@@ -93,15 +131,11 @@ tests plus 3 real failures. *(Relocated 2026-08-02 out of the author's own alway
 **Trigger:** a retirement, deprecation or removal, and you go looking for which tests it invalidated.
 
 **Rule:** the failing tests announce themselves. **A test whose subject was retired can just as easily
-start passing UNCONDITIONALLY**, and then it guards nothing while reporting success — strictly worse
-than red, because nothing will ever surface it. Sweep the tests that *touch* the retired thing, not
-the ones that fail. For each, ask what would make it fail now; if the answer is "nothing", it is
-obsolete no matter what colour it is.
-
-**Two shapes, one session (2026-08-08):** a CONTROL pinned to the retired subject — *"this input
-serves NOTHING"* passes unconditionally once the subject serves nothing by definition; and a GUARD
-whose subject silently left the data — the lookup dropped the retired position and the comparison
-**skipped it**, so every assertion stopped executing while staying green.
+start passing UNCONDITIONALLY**, guarding nothing while reporting success — strictly worse than red,
+because nothing will ever surface it. Sweep the tests that *touch* the retired thing, not the ones
+that fail; for each ask what would make it fail now, and if the answer is "nothing", it is obsolete
+whatever colour it is. Two shapes: a CONTROL pinned to the retired subject, and a GUARD whose subject
+silently left the data so the comparison skipped it. *(2026-08-08; archive.)*
 
 **Tell:** you are deprecating tests from a FAILURE LIST. Wrong input — start from what the retirement
 touched. Sibling of *never watched fire*: there untested, here unreachable.
@@ -112,19 +146,44 @@ tautology. **Revert the fix the test guards and confirm RED**; anything still gr
 measuring. *(Three siblings of one acceptance test had quietly stopped discriminating; only the one
 with a self-check on its own control noticed.)*
 
-## Before believing a bespoke runner, add the mounts and flags the real one has
+## A suite that asserts on LIVE DATA cannot gate anything when pointed at an empty DB
 
-**Trigger:** a hand-rolled `docker run … pytest` for a repo whose real harness you have not read.
+**Trigger:** running a whole suite against a fresh scratch database and reading the tally.
 
-**Rule:** each missing piece manufactures failures that look exactly like regressions — a missing
-source dir surfaces as `ModuleNotFoundError` at collection, and one unimportable file can abort the
-entire run before a single test executes. Mount every tree the tests import from (not just `src`
-and `tests`), pass each database URL the conftests read, and use
-`--continue-on-collection-errors` so one broken module cannot mask the rest. **Prove the instrument
-both ways first:** it collects a marker only your branch has (it runs YOUR code), and it reproduces
-the base branch's known result (it is not inventing failures).
+**Rule:** tests asserting "there are model runs / predictions / rows" fail on an empty DB for reasons
+unrelated to the change, and they dominate the count. **Never read the tally; read the DIFFERENTIAL.**
+Same-session baseline on the base branch in the identical harness, compare failing *identity sets*,
+split branch-only failures into "does not exist on the base" (new work) versus "does" (the only
+regression candidates), and re-run those few in isolation on BOTH branches. *(Archive: 555/4826 vs
+351/4083, both meaningless.)*
 
-**Tell:** your "regressions" are all collection errors, or they vanish when you add a mount.
+**When you are profiling rather than gating, say the counts are not a quality signal AND classify
+them anyway** — the classification is what separates a project defect from your rig. *(2026-08-14: 74
+failures sorted into ~45 needing a `.git` no container mounts, ~10 needing an absent GPU, and one real
+`set & dict` TypeError. Reporting the bare number would have buried the only one that mattered.)*
+
+**Tell:** you are about to report a failure count as if it described the branch.
+
+## PARALLELISING A SUITE: pin the BLAS thread pools, or measure thread thrash instead
+
+**Trigger:** about to add `pytest-xdist -n N` (or any process-parallel test runner) to a suite whose
+tests import numpy, scipy, sklearn, XGBoost, LightGBM, or torch.
+
+**Rule:** export `OMP_NUM_THREADS=1` (plus `OPENBLAS_`/`MKL_`/`NUMEXPR_NUM_THREADS`) for the
+workers. Each worker sizes its own thread pool for **every** core, so N workers demand N×cores
+threads and the machine thrashes. Also required: `--dist loadfile` (not `load`) when files carry
+module-level state, and a **per-worker database** — each xdist worker runs its own session, so a
+session fixture doing `DROP SCHEMA`/`create_all` has workers dropping the schema under each other.
+Derive the DB name from `PYTEST_XDIST_WORKER`; it is a no-op serially.
+
+**Tell — the giveaway is that parallel is SLOWER than serial, which reads as "parallelism doesn't
+suit this codebase" and gets abandoned.** Confirm by summing per-test durations: if the *tests
+themselves* inflated (not startup, not the DB), it is oversubscription. *(2026-08-14, measured:
+serial 245 s → naive `-n 8` **509 s**, reproduced twice, with summed test time 241 s → 2,694 s;
+adding the thread pins took the identical run to **69 s**. Same 1,967 tests in every arm.)*
+
+**Expect a bounded set of NEW failures under `-n`** — tests doing their own DDL or seeding against a
+shared resource. Fix those files; don't conclude the suite is parallel-hostile.
 
 ## A control that fails for a HARNESS reason is not a verdict
 

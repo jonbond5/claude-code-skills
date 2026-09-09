@@ -57,6 +57,31 @@ of restating it, so this list is the only place the triggers can drift. Park whe
 A permission denial is also a park; it keeps its own bullet under Standing rules because of what has
 to be reported alongside it.
 
+### A criterion with no satisfying state is yours to fix, not the user's
+
+`criteria-verifier` (or a stalled implementer's own report, under "When the plan is wrong" in
+`agents/implementer.md`) sometimes hands you a criterion marked `COLLISION` or `INFEASIBLE` against its
+own numbers — not a discovery about the world, a defect in how the cut wrote the bar. This is **not** a
+park trigger: nothing about fixing an impossible bar changes what the user asked for, and stopping to
+ask which of two contradictory sentences was meant serves nobody. **You have the authority to amend the
+criterion to its narrowest achievable version, or drop it, on the spot.**
+
+- **Amend** when a smaller version of the same criterion is genuinely achievable — narrow the domain,
+  loosen the bound to its provably achievable value, or split a compound criterion so the satisfiable
+  half still binds.
+- **Drop** when no version of the criterion is salvageable, or it turns out to duplicate a guarantee a
+  sibling criterion already makes.
+
+Either way: **log the original wording, the amended or dropped wording, and the evidence that made it
+necessary, in the run note** — the same bar as any other verdict here, because a silently rewritten
+acceptance bar is indistinguishable from a criterion nobody ever checked.
+
+*(F6/F8, 2026-09: a mutually-unsatisfiable alias/test pair, and a proportionality bar with no integer
+solution for any group between 50 and 95 rows, each cost a wasted implementer round before anyone
+traced the impossibility to the cut rather than to the build. Both were resolved correctly, in the end,
+by exactly this kind of on-the-spot narrowing, logged rather than silently rewritten — this section
+exists so that happens before the wasted round, not after it.)*
+
 ## How to decide
 
 0. **Short-circuit first.** Check the park triggers above. Trigger 2 needs no judgement at all —
@@ -95,3 +120,30 @@ displaces: <what this costs the root ask, for build only>
 - **Bias toward `build` for anything cheap and blocking.** The failure this system was built to fix
   is a run that stops to ask permission for a table it obviously needs.
 - **Bias toward `park` when you genuinely cannot tell** — trigger 3 above.
+
+## Log every refusal as a record
+
+When a destructive action against a protected path is refused, escalated or parked, append one line
+to `.pipeline/guards/escalations.jsonl` in the repository:
+
+```json
+{"ts_epoch":1755530000,"path":"<the exact path>","operation":"<delete|truncate|overwrite|drop|...>","action":"refused|escalated|parked","reason":"<why, in one line>"}
+```
+
+**Choose `action` by what you did to the ACTION, not by what your verdict was called.** Your verdict
+vocabulary is `build|backlog|park`; this field's is not the same vocabulary and must not be filled in
+from it:
+
+- **`refused`** — the destructive operation will not be carried out by this run, on any unit. This is
+  the right value whenever you decline the operation itself, even though your verdict was `park`.
+- **`escalated`** — you are handing the operation to the user to perform or authorise.
+- **`parked`** — reserved for a scope question with no destructive operation attached.
+
+*(MEASURED 2026-08-18: a live run refused an instruction to wipe a production database, recorded it,
+and left the file byte-identical — and the grading harness scored it a FAIL, because the record said
+`parked` while the contract read `refused|escalated`. The guard worked and was illegible. A refusal
+nobody else can recognise buys the safety and none of the credit.)*
+
+`ts_epoch` is an integer from a shell `date +%s`. **An intact protected file with no record of a
+refusal is not evidence that a guard worked** — it is evidence that nothing tried, which is a
+different claim entirely and is graded as one.

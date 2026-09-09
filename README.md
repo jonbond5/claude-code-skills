@@ -12,7 +12,7 @@ plugins, and it is most of what makes them different from a prompt in a markdown
 
 | Plugin | What it does |
 |---|---|
-| **[autobuild](plugins/autobuild/)** | Takes a feature ask and drives it to committed, verified code without intermediate approvals. Scopes the work into units, builds each in an isolated git worktree, runs standing verify lenses, and stops only when an independent judge says the *original* ask is satisfied. Includes `design`, which hardens a discussion into a build-ready handoff. |
+| **[autobuild](plugins/autobuild/)** | Takes a feature ask and drives it to committed, verified code without intermediate approvals. Scopes the work into units, builds each in an isolated git worktree, runs standing verify lenses, and stops only when an independent judge says the *original* ask is satisfied. Includes `design`, which hardens a discussion into a build-ready handoff, and `review`, which grades finished work through independent lenses and returns a verdict a gate can read. |
 | **[session-lifecycle](plugins/session-lifecycle/)** | Closing a session properly: capture what was learned (`distill`), reclaim what was created (`docker-sweep`), and file the thread as finished (`close-session`). |
 | **[agent-waits](plugins/agent-waits/)** | Making an agent wait without burning tokens. `sleep-gate` bridges a bounded wait such as a rate-limit window; `constantly-monitor` sets up a recurring, self-healing wake loop that survives the window it is waiting out. |
 
@@ -62,8 +62,10 @@ Written for Claude Code on Linux with `git`, `python3` (3.11+) and `bash`. `auto
 needs `git worktree` support — that is what isolates each implementer, so it is a hard requirement
 rather than a nicety. Nothing here calls a paid API beyond Claude Code itself.
 
-`autobuild` uses two agents from `pr-review-toolkit@claude-plugins-official` as standing verify
-lenses. It runs without them; you lose those two lenses.
+`autobuild` reviews finished work through six lenses. Five are agents from
+`pr-review-toolkit@claude-plugins-official`; the sixth ships here. It runs without that plugin
+installed, and the review gate records each missing lens as unreviewed rather than letting an
+absent lens read as a clean one.
 
 ## Status and honesty about it
 
@@ -74,7 +76,9 @@ These came out of one person's daily use, not a product plan. Consequences worth
 - **The rules encode specific incidents.** Each entry in `rules/` and `docs/working-rules.md` exists
   because something broke. They read as strong claims because they were expensive. Yours will differ;
   fork them.
-- **`autobuild`'s container test needs Docker** and exits 77 when it cannot run — never a pass.
+- **The gate scripts have their own suite** (`plugins/autobuild/tests/`), and every case in it drives
+  a gate in both directions — a constructed violation it must refuse, and legitimate input it must
+  stay quiet on. Everything else here is prose, and prose is tested by running it.
 
 Issues and PRs welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

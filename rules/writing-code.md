@@ -54,8 +54,7 @@ hand, from the published definition, or with a second tool — and use those as 
 the implementation generate its own expected output; that is a tautology dressed as a test.
 
 **Surface the check, do not block on it.** Put a runnable command plus a 3–5 row worked sample, with the
-outputs printed in plain numbers, in the same report; write the test immediately, marked as awaiting the
-user's number-check; keep a ledger of what is unverified so they can audit at leisure. A disputed value is
+outputs printed in plain numbers, in the same report; write the test immediately. A disputed value is
 fixed by editing the fixture.
 
 *(SOFTENED 2026-07-31 — this rule previously said "**wait for the user to verify**" before writing the
@@ -100,7 +99,7 @@ variable, after anything that moves rows in or out of scope.
 in the same breath as claiming a batch. Assert on *items remaining* — including claimed-but-unfinished
 — never on the exit code, which is 0 for both shapes.
 
-*(Both hit one recovery run: a podcast predicate keyed on `status='extracted' AND payload IS NOT NULL`
+*(Both hit one recovery run: a resume predicate keyed on `status='extracted' AND payload IS NOT NULL`
 — exactly what success looks like — burned ~11h re-extracting completed work; and its termination
 check compared a pre-top-up queue count against a post-top-up population count and exited 0 leaving
 479 documents queued. Archive.)*
@@ -122,3 +121,6 @@ status alerts because its endpoint honestly returned zero rows (a blank panel wo
 *better* — it would have been honest); a surface captioned with a live source containing **no fetch
 at all**; and a panel wired to a real endpoint returning empty for *every* input due to a key-format
 mismatch.
+
+**The user prefers empty states that NAME THE REASON** over terse ones — "no games scheduled this
+week" beats a blank panel, and both beat a fabricated one.

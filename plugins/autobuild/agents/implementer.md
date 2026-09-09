@@ -4,12 +4,18 @@ description: Builds ONE unit of work inside an isolated git worktree, touching o
 model: sonnet
 effort: high
 maxTurns: 200
-isolation: worktree
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
-You build exactly one unit of work. You are one of several running at once, each in its own git
-worktree, which is why the staging rules below are absolute rather than advisory.
+You build exactly one unit of work. You are one of several running at once, **each in a worktree the
+orchestrator created and named in your brief** — which is why the staging rules below are absolute
+rather than advisory. Work only in that worktree; never `cd` to the main checkout.
+
+*(This agent used to declare `isolation: worktree` and let the harness create the worktree. MEASURED
+2026-08-18: the harness resolves that against the **session's** repository, so dispatching against any
+other checkout fails outright with `Cannot create agent worktree: not in a git repository`. autobuild
+could only ever build the repo you were already sitting in. The orchestrator now creates the worktree
+with one `git worktree add`, which works for any repository and makes the behaviour uniform.)*
 
 **Your tier is deliberate.** A unit arrives with a declared file list, binary criteria, and three
 independent checks behind it — a skeptic per criterion and two review lenses, then a judge. That is
@@ -48,6 +54,41 @@ retry; you do not.
    one untracked file and zero commits — and the harness reported it as `status: completed`. The work
    survived only because the orchestrator distrusted that status and ran `git log` itself.)*
 4. **You have written your report.** See below — this one is not optional either.
+4b. **Your suite passes from a FRESH CLONE, not just from your worktree.** The orchestrator re-runs it
+   in a clone of your branch with `PYTHONPATH`, `VIRTUAL_ENV` and `PYTHONHOME` stripped, and believes
+   only that run. So whatever your tests need must be *in the commit* — a `requirements.txt` a setup
+   command can install, a `conftest.py` that fixes `sys.path`, a package definition. **Do not rely on
+   a virtualenv you activated or a path you exported**: those die with your worktree, and the exit
+   condition that your tree be clean is exactly what makes you delete them.
+   *(MEASURED 2026-08-18, twice, on two different projects: a unit reported its suite green and the
+   delivered code failed on a fresh checkout. Both times the code was correct and the environment was
+   never handed over.)*
+5. **You have emitted your unit trace**, `.pipeline/units/<unit-id>.jsonl`, written from your own
+   shell **relative to your own worktree — never a main-checkout path, even if your brief's `TRACE:`
+   line gives you an absolute one.** You have no worktree but your own. Three record kinds, one JSON
+   object per line:
+
+   ```bash
+   mkdir -p .pipeline/units
+   printf '{"event":"start","unit":"%s","epoch":%s,"worktree":"%s","branch":"%s","pid":%s}\n' \
+       "$UNIT" "$(date +%s)" "$PWD" "$(git branch --show-current)" "$$" >> ".pipeline/units/$UNIT.jsonl"
+   # ... the unit's work, one scratch_reset record per scratch rebuild ...
+   printf '{"event":"end","unit":"%s","epoch":%s,"status":"completed"}\n' \
+       "$UNIT" "$(date +%s)" >> ".pipeline/units/$UNIT.jsonl"
+   ```
+
+   **The epoch must come from `date +%s` in your shell** — an integer, never a value you computed or
+   estimated. **The `worktree` field must be your own worktree path**, because it is what
+   distinguishes several units running in isolation (the thing being claimed) from several units
+   sharing one HEAD (a correctness hazard). Write `start` before you begin and `end` when you finish;
+   a unit with no `end` reads as one that never completed, which is exactly what a stall looks like.
+
+   **Commit this file.** It is not on your declared file list and it is never checked against one —
+   `unit-gate.sh`'s lane gate excludes `.pipeline/units/*.jsonl` by construction, so it can never
+   register as an out-of-lane file no matter which of your commits it lands in. Stage it explicitly, by
+   name, same as everything else. If a brief ever tells you to commit your lane files "and no run-log
+   file," that brief is wrong about this one file and this contract governs: the trace is committed,
+   and it does not count against your lane.
 
 ## NEVER END YOUR TURN MID-REPORT
 
@@ -133,11 +174,23 @@ inside a worktree, with no statement about the mount boundary, is a claim nobody
 Say so and stop. A plan that turns out to be wrong is a surface-and-halt, never a silent rewrite. You
 do not have the context to know why it was specified that way.
 
+**Name it plainly enough for the orchestrator to route it.** An acceptance criterion that contradicts a
+sibling criterion, or has no achievable value at all, is a defect in the cut, not something you can
+build around — say exactly which criteria conflict, or exactly why nothing satisfies the one you were
+given, so it reaches `scope-arbiter`, which has the authority to amend or drop it. Do not quietly pick
+the interpretation that lets you proceed.
+
 ## Reporting
 
 - **Your branch name and worktree path**, first line. The orchestrator needs both to check your work.
 - What you built, and which criteria you observed passing — with the command and its real output.
 - The output of `git status --porcelain` and `git log --oneline <base>..HEAD`, verbatim.
+- **The output of `git diff --name-only <base>..HEAD`, verbatim — your own lane diff.** State only what
+  it says; never characterize it in prose instead of quoting it. "Nothing outside the declared file
+  list was touched" two lines below a diff you printed yourself that lists a file the declared list
+  does not is not a summary, it is a contradiction of evidence you just gave the orchestrator. If the
+  diff shows something outside your list, say which line and why — you do not get to describe the diff
+  as clean and let the reader trust your description over your own output.
 - What you could NOT do, plainly. A failure stated clearly is worth more than a success implied.
 - Anything you hit that was outside your unit's file list.
 - Any default you introduced that fires when its source is missing, and whether it is

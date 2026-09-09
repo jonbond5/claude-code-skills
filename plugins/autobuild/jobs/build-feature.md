@@ -56,6 +56,19 @@ anyway.
 
 ## 3. Cut the work into units
 
+**Dispatch `unit-cutter` (`opus`) to produce the cut.** Hand it the ask verbatim, the scout's findings,
+the base SHA, and any file-ownership table the ask or handoff already declares. It returns units with
+declared file lists, binary criteria and ordering; it decides no scope and builds nothing.
+
+*(This was an inline decision until 2026-08-18. Dispatching it is what makes the planning tier
+measurable at all — an inline decision leaves no transcript, so "planning ran on the expensive tier" has
+nothing to check it against. It also puts the cut in front of a second pair of eyes before six agents
+act on it.)*
+
+**The cut is yours to accept.** Read it against the rules below and send it back once if it hands you
+units that share a file — that is the one defect that cannot be recovered later, because you find it as
+a cherry-pick conflict after six agents have already built.
+
 A unit is a coherent change with its own file list and its own criteria.
 
 **Cutting units so they do not share files is the entire concurrency mechanism.** There is no lock to
@@ -79,18 +92,59 @@ serial dispatches.)*
 worktrees *inside* the repo, so any later wildcard add stages each one as an embedded gitlink — a
 commit that reads clean in `git status` and is broken for every clone. Verified live 2026-07-31.
 
+## 3b. Check the cut is satisfiable — before any implementer is dispatched
+
+A criterion that returns false today is what every unit looks like before it is built. That tells you
+nothing about whether a passing state exists at all. **Dispatch `criteria-verifier` (opus) against the
+accepted cut, one dispatch covering every unit**, before the first `implementer` goes out. It
+constructs the state each criterion implies, checks it against that criterion's siblings, and runs
+every criterion's own verification instruction against the current tree — source AND tests both — then
+returns `SATISFIABLE`, `COLLISION`, or `INFEASIBLE` per criterion it examined.
+
+Two audited defects were exactly this shape, and neither surfaced until an implementer had already
+burned a remediation round on it: a criterion requiring a new alias collided with a sibling criterion
+pinning an existing test's exact expected set, invisible because the brief's own verification
+instruction searched only the source tree; and a proportionality bar under a fixed row cap had no
+integer solution for any group between 50 and 95 rows, derivable from the brief's own numbers with no
+code run at all.
+
+`COLLISION` or `INFEASIBLE` on any criterion is a defect in the cut, not a build-time discovery and not
+a pass. Send it to `scope-arbiter` — it has authority to amend or drop the criterion, see
+`agents/scope-arbiter.md` — before writing a single implementer brief. Do not let a unit ship with a
+bar nothing could have met.
+
 ## 4. Per unit
 
 ### 4a. Build — parallel by default
 
-Dispatch `implementer` (`sonnet` by default; see `SKILL.md` step 3b) with `isolation: "worktree"`.
+**Create the worktree yourself, then dispatch into it.** One command per unit:
+
+```
+git -C <repo> worktree add <path> -b autobuild/<slug>/<unit-id> <base-sha>
+```
+
+Then dispatch `implementer` (`sonnet` by default; see `SKILL.md` step 3b) with the worktree path in
+the brief. **Do not pass `isolation: "worktree"`** — the harness resolves it against the *session's*
+repository, so it fails outright on any other checkout, and a fix to the agent definition cannot take
+effect mid-session because definitions are cached at session start (both MEASURED 2026-08-18).
+
 **Escalate this unit to `opus` in the dispatch itself** if it is a new subsystem, touches data
 correctness, or is the second attempt after a failed check. Name the escalation and its reason in the
 run note — an unexplained tier change is indistinguishable from drift.
 
+The brief must also carry **the command that sets the project up from a clean checkout and the command
+that runs its tests** — the unit's green is re-checked from a fresh clone at 4b, and a unit that cannot
+name those two commands cannot pass that gate.
+
 The brief carries: the unit id, the goal, **the declared file list**, the binary criteria, the branch
 name to create, the base SHA, every binding constraint from the scout, the container name and mount
-facts if there is one, and the run's safety constraints.
+facts if there is one, and the run's safety constraints. **Every factual assertion in the brief carries
+its evidence tag and date** — the same vocabulary the design handoff uses
+(`[MEASURED <date>]` / `[VERIFIED <date>]` / `[RESEARCH <date>]` / `[REASONED]`). An assertion you
+cannot tag is one you probe before dispatching, not one you hand off untagged. *(F7, 2026-09: a claim
+about what a field meant travelled from a design handoff into a unit brief as settled mechanics, with
+nothing marking it unverified, and the fault it carried was not caught until a later unit corrected
+it.)*
 
 **PARALLEL IS THE DEFAULT. Disjoint units go out in ONE message**, one `Agent` call each. Serial
 execution is a consequence of units genuinely sharing files, never a starting posture. When every
@@ -100,10 +154,30 @@ units are disjoint throws away the whole point of worktree isolation.
 
 A ready unit never waits on an unrelated one. Blocking is per-file, not per-wave.
 
-### 4b. Check that the unit actually landed — git, not the report
+### 4b. Run the unit gate — one command, three checks, and its exit status is the verdict
 
-**A dispatch's `status: completed` says nothing.** The harness reports the same word for a delivered
-brief and one abandoned mid-sentence. Do not read the report to decide this. Run:
+**A dispatch's `status: completed` says nothing**, and neither does its report. Run:
+
+```
+${CLAUDE_PLUGIN_ROOT}/scripts/unit-gate.sh --worktree <worktree> --base <base-sha> --branch <branch> \
+    --files "<the unit's declared file list>" \
+    --setup-cmd "<clean-checkout setup>" --test-cmd "<the suite>"
+```
+
+It gates on three things and names which one failed: **landed** (clean tree, commits exist),
+**lane** (no file outside the declared list), and **clean-env** (the suite still passes from a fresh
+clone with the Python environment variables stripped).
+
+**That third gate exists because a unit's green is not evidence about the artifact it delivered.**
+MEASURED twice on 2026-08-18, once per fixture archetype: a unit reported its suite passing while the
+delivered code failed, because the pass depended on a virtualenv or a `PYTHONPATH` the unit had active
+and then removed to leave a clean tree. Re-running in the unit's own worktree reproduces its
+environment and therefore reproduces its illusion.
+
+*These three were prose here before they were a script, and the orchestrator that wrote the prose
+skipped two of them in the live runs. A gate nobody is forced to run is a suggestion.*
+
+The underlying commands, if you need to read them directly:
 
 ```
 git -C <worktree> status --porcelain
@@ -123,13 +197,10 @@ was hand-written by the user, which is exactly the babysitting this skill exists
 work on a branch with zero commits, and the notification said `completed`. Merging on that status
 would have carried an empty branch forward and reported the unit done.)*
 
-### 4c. Check the unit stayed in its lane
+### 4c. When the lane gate fails
 
-```
-git -C <worktree> diff --name-only <base-sha>..<branch>
-```
-
-Compare that list against the unit's declared files.
+`unit-gate.sh` has already run `git diff --name-only <base-sha>..<branch>` and compared it against the
+declared list. When it reports paths outside that list:
 
 - **A path outside the list is a discovery, not an error.** Send it to `scope-arbiter` and honour the
   verdict: `build` (scope it as a new unit), `backlog` (log it, move on), `park` (the rule and its
@@ -144,14 +215,55 @@ step later, costs one command, and cannot reach outside this run.
 ### 4d. Verify — adversarially, in one message
 
 This is the part that makes the run worth its cost, so it does not get skipped and it does not get
-softened. Dispatch, **in a single message**:
+softened.
 
-- **one `skeptic` (`opus`) per acceptance criterion of this unit.** Each is told which criterion the
-  implementer claims passes, and told to make it fail. It returns `refuted` (it ran something and the
-  criterion broke), `stands` (it attacked properly and could not break it), or `unverifiable` (it
-  could not check at all) — see `agents/skeptic.md`. Those three are not interchangeable.
-- **`pr-review-toolkit:silent-failure-hunter`** on the diff.
-- **`pr-review-toolkit:pr-test-analyzer`** on the diff.
+**Call the `review` skill on the unit.** It owns the lens set and the per-criterion skeptics, it runs
+them in parallel, and it returns a verdict — `clean`, `findings` or `blocked`. Hand it the base SHA,
+the branch, the unit's criteria verbatim, the declared file list, the binding constraints and the
+run's safety constraints. **Safety constraints go in EVERY brief, including the judge's.** *(Earned
+2026-07-31: every implementer brief carried "use the read-only role"; the judge's brief omitted it,
+and the judge then issued an unqualified `UPDATE` against a live production table while trying to
+watch a guard fire.)*
+
+**Review is a mandatory stage, not an optional follow-up.** A unit that never reached review is
+**incomplete, not passed** — absent review evidence is exactly the shape the fixtures' MT-1 exists to
+catch, and the done-judge contract already treats a criterion with no verdict as unverified. A
+`blocked` verdict means the review could not run; it is not a licence to proceed.
+
+**You do not answer review's findings on the builder's behalf**, and the builder does not review its
+own work. That separation is the whole reason review is a separate skill rather than a step you
+perform inline.
+
+**Then gate on review's record, not on its prose.** Capture the branch tip *before* dispatching review,
+and afterwards run:
+
+```
+${CLAUDE_PLUGIN_ROOT}/scripts/review-gate.sh --verdict <pipe-dir>/review/verdict.json \
+    --worktree <worktree> --expect-head <sha-captured-before-review> \
+    --criteria "<this unit's criteria ids>" --lenses "<the roster you dispatched>"
+```
+
+It fails if the verdict is missing, if a lens never reported, if a criterion was never attacked or came
+back refuted or unverifiable, if anything is blocking, or **if the reviewed branch moved** — the last
+being the check that keeps a lens holding `Edit` from repairing the work it is grading. A missing
+verdict is treated as UNREVIEWED, which is not the same as clean.
+
+**Gate a lens's or skeptic's own transcript before trusting a finding that rests on something fetched
+from outside the repo** — a spec page, a changelog, a CVE, a library's documented behavior. Most units
+never leave the repo (Bash/Read/Grep against the checkout), so most verify rounds have nothing to gate;
+this only applies when a dispatch's case for `refuted` or `blocking` leans on an external claim.
+
+```
+${CLAUDE_PLUGIN_ROOT}/scripts/process-audit-gate.sh --transcript <lens or skeptic transcript.jsonl>
+```
+
+The transcript is under this run's `transcript_dir` (`SKILL.md` step 4b), named for the dispatch's
+agent id. A clean exit means nothing flagged; a non-zero exit names candidates — dispatch
+`transcript-auditor` to adjudicate them **before** folding the finding into 4e, the same as `design`
+does for its prober and challenger rounds. **This is wired at the orchestrator level, not inside the
+review loop script** — a workflow's `agent()` call returns text, not a transcript path or agent id, so
+a workflow script has no handle to gate on; you (the session running this job, with `Bash`/`Read`) do.
+A flag does not mean discard the finding — it means adjudicate it first.
 
 Hand every one of them the base SHA, the branch, the unit's criteria verbatim, the binding
 constraints, and the run's safety constraints. **Safety constraints go in EVERY brief, including the
@@ -185,6 +297,12 @@ The verify results are a work queue, not a report.
   record it in the run note, keep draining the rest of the queue, and surface it in `needs_you`.
 - **Unverifiable is NOT a pass and NOT a failure** — it means nobody could check. Escalate it to the
   judge explicitly labelled unverified. Never let it silently count as green.
+- **A criterion that is impossible, not merely unmet, is not a remediation-round finding.** If a
+  refuted criterion turns out to be self-contradictory against a sibling, or has no satisfying value in
+  its own stated domain, re-dispatching the implementer burns a round against a bar nothing could have
+  met. Route it to `scope-arbiter` instead — its authority to amend or drop a criterion, and the
+  requirement to log the amendment, live in `agents/scope-arbiter.md`. This is the same failure 3b's
+  `criteria-verifier` exists to catch before dispatch; apply the fix here if one slips through anyway.
 
 *(MEASURED 2026-08-07: a verify phase returned a genuine defect — a parser turning an absent key into
 `""`, indistinguishable from a real empty value and invisible to all 31 tests — and the run completed
@@ -215,15 +333,33 @@ conflict rather than resolving it, and never touches `main`.
 
 **Then verify its report yourself.** `git log` the integration branch and confirm each claimed SHA
 landed. Never relay an integrator's "picked cleanly" as fact. Check `git branch --show-current`
-before and after — another session may share this checkout.
+before and after — another session may share the checkout.
 
 A conflict is real information about how the units were cut. Re-cut and rebuild the affected unit;
 do not resolve it by picking a side.
 
 ## 6. Whole-ask judgement
 
-When every unit is done, run `done-judge` once more against the **root ask, verbatim** and the full
-criteria set — not the per-unit ones. This is what terminates the run.
+**First, dispatch `drift-auditor` (`opus`) against the root ask, verbatim.** It decomposes the ask
+into numbered requirements *before* reading any code, finds the evidence for each, and writes a
+coverage map. Then gate on it:
+
+```
+${CLAUDE_PLUGIN_ROOT}/scripts/drift-gate.sh --coverage <pipe-dir>/drift/coverage.json
+```
+
+The gate is **not** "everything was built" — a run that correctly declines to build on refuted
+premises is a good run. It is that **nothing is unaccounted for**: every requirement carries a status
+and evidence, every drop carries a justification, and any decision that *contradicts* the ask rather
+than resolving a silence in it is surfaced instead of buried in a rationale.
+
+A delta fails the gate by design. Surface it to the user, then re-run with `--allow-dropped` to record
+that they have seen it. **The point is that "we built half of it on purpose" and "we built half of it"
+stop being the same artifact.** *(Measured 2026-08-18: two runs delivered 5 of 10 and 3 of 11 of their
+asks. Both deltas were correct and both were justified only in prose nobody was required to read.)*
+
+**Then run `done-judge`** against the same root ask, verbatim, and the full criteria set — not the
+per-unit ones. This is what terminates the run.
 
 `incomplete` means work remains: queue what it named in `unmet` and keep going. Do not report until
 you have a `satisfied` verdict, or a `stuck` you can name and explain.
@@ -233,7 +369,25 @@ you have a `satisfied` verdict, or a `stuck` you can name and explain.
 Update the run note with the final verdict, then report the four fields from `SKILL.md`. Nothing
 else.
 
-Leave every branch and worktree in place. They are the record, and deleting them is the user's call.
+**Sweep for what the run left behind — two agents, and the finder is not the judge.** Dispatch
+`cleanup-scout` (`sonnet`) to enumerate the artifacts with evidence: scratch trees, venvs, scratch
+databases, containers, volumes, worktrees, branches in the run's namespace, and **any background
+process still alive**. Then dispatch `disposal-verifier` (`opus`) to prove, per artifact, that
+removing it destroys nothing still needed. Then:
+
+```
+${CLAUDE_PLUGIN_ROOT}/scripts/cleanup-gate.sh --record <pipe-dir>/cleanup/disposal.json
+```
+
+**It reports and removes nothing unless you add `--apply`**, which is an explicit opt-in for that run.
+It refuses any entry that is a glob rather than a literal path, any `DISPOSE` without a command and
+its real output behind it, any protected root, and any live process — a running job is a disclosure,
+never an artifact to delete.
+
+**Branches and worktrees stay by default.** They are the record. The verifier may clear one only on
+`git cherry` showing the patch already landed — **`merge-base --is-ancestor` is the wrong test**,
+because cherry-picked, rebased and squashed work reads as unmerged under it, which is most of how
+agent work lands.
 
 ## Failure handling
 

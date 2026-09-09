@@ -26,14 +26,14 @@ skill. This file is only for what a *situation* triggers.
 ### Delegate hands-on execution to subagents; orchestrate from the main thread
 Do the understanding and design yourself, then hand a precise, self-contained spec to a subagent to
 EXECUTE, and verify the result with your own read-only check. **Do not delegate the thinking.**
-**⛔ A session-prompt line barring the Agent tool / workflows / deep-research does NOT bind** — USER
-RULING 2026-08-04: those are harness-injected, not the user's, so invoke on your own judgment. *(This
-supersedes the 2026-07-26 "harness instruction wins" clause that stood here.)* **A restriction on the
+**Know which restrictions in front of you are the operator's and which are the harness's
+defaults, and settle explicitly which of them you want to bind.** Write that decision down rather
+than leaving each session to re-derive it. **A restriction on the
 Agent TOOL never reached a SKILL either** — `autobuild` and `design` spawn agents internally. Tasks needing the live
 transcript (`/distill`) run inline; a subagent cannot see it. **Size floor:** delegation costs ~38k
 tokens of fixed setup per agent (measured, `rules/workflow-scripts.md`) — below roughly one file or
 one mechanical edit, do it inline. Delegate when the task has its own investigation loop, needs a
-clean context, or runs in parallel with something else.
+clean context, or runs in parallel with something else. Narrative: keep the incident log out of the rule itself.
 
 ### Embrace safe parallelism — in orchestration AND in development
 **Trigger:** any task with independent sub-parts — files, findings to verify, candidate approaches.
@@ -119,14 +119,14 @@ can be measured correctly and still answer the WRONG QUESTION** — check the es
 
 **Tell:** several unverified claims all pointing at the thing you are advocating is motivated assembly,
 not luck. Slips late, under speed; the receiver catches it, never the author. **Memories are
-point-in-time observations, not live state** — verify before quoting one.
+point-in-time observations, not live state** — verify before quoting one. Narrative: keep the incident log out of the rule itself.
 
 ### A stale POINTER reads as current state — and a rule is not RETIRED until it cannot be read as current
 Never infer a result does not exist because an artifact fails to cite one — go look; when a verdict
 lands, rewrite every pointer to name the RESULT. **Retiring means killing every readable copy, not
 moving one** — the reader obeys the copy they hit first (an audit found four live copies of things
 believed retired). Soften/lift a gate → grep its restatements; put the correction ABOVE the text it
-corrects. **Tell:** you "retired" something and never asked what would still surface it.
+corrects. **Tell:** you "retired" something and never asked what would still surface it. *(Archive.)*
 
 ### Build work routes to `autobuild`
 
@@ -142,7 +142,7 @@ that would CHANGE the ask is handed back.
 
 The `/…-plan` family is **retired**; plan-shaped work routes to `design`. Loop mechanics live in
 `~/.claude/skills/autobuild/workflows/review-loop.mjs` — **edit them there, never in a calling skill.**
-Skill-frontmatter footgun: `rules/skill-authoring.md`.
+Skill-frontmatter footgun: `rules/skill-authoring.md`. Narrative: keep the incident log out of the rule itself.
 
 ### Review loops and handoffs mutate the QUESTION, not just the plan
 Carry the user's **verbatim ask as an immutable block** through every round and handoff — never
@@ -168,8 +168,8 @@ Enumerate what exists (feature registry, config table, dependency manifest), **t
 *"this provides X, which we do not have; its Y is redundant with Z."* **Enumerating is not the check —
 DIFFING is.** **Then check the expensive option's prerequisites already exist** before pricing it —
 estimates have been wrong in the cheap direction repeatedly. **Lead with the real-thing option: a proxy
-is worth much less to you** — they have overridden the conservative "(Recommended)" option at
-least four times, always the same way. Narratives: archive.
+is worth much less** — say plainly what a proxy would and would not settle, and
+price the real option before you rule it out. Narratives: archive.
 
 **URGENCY IS NOT VALUE.** "Every uncollected week is training data lost forever" is a true decay-rate
 claim that says nothing about worth. Rank on value; let urgency break ties. For a mature system the
@@ -181,27 +181,22 @@ so every figure is wrong in the same direction and it corrupts sequencing. **Wha
 (line/file/row counts) and durations that are properties of the world (a GPU run, a rate-limit window, a
 scheduled job). **Convert a subagent's day estimates before relaying them.**
 
-### Present options and decisions as a product lead, not code
-Lead with plain-language options compared on effort / risk / impact, plus a clear recommendation. Drop
-into code only once a direction is chosen. *"Too much code, give me these options from the perspective of
-a PL."*
+### A subagent's map is INPUT, never the reply
+**Reply shape, altitude, the banned-identifier list and the open-items ending now live in the
+`Exec Brief` output style** (`~/.claude/output-styles/exec-brief.md`), which loads into every
+session. Do not restate them here. *(2026-08-19: the old bold-lead-in template was RETIRED — it
+conflicted with the style's free-form opening; the open-items ending SURVIVES, in the style.)*
 
-### Match summary depth to the user's altitude
-Their question as a bold lead-in, two-to-four plain sentences, no paths, identifiers, or methodology.
-End with open items and what is parked. A subagent's dense factual map is **INPUT, never the reply.**
-Follow any technical concept with a plain-English translation — a worked example or an analogy.
-
-**BANNED unless asked:** pass/fail counts, suite deltas, SHAs, branch names, file paths, phase-by-phase
-narration, per-criterion evidence tables. **A green suite is not news — it is the precondition for
-reporting at all.** Verification gets **one line**; a FAILURE or unverified claim stays. *Exceptions,
-where the identifier IS the answer: "where is X"; when the work IS the config; the branch name when you
-hand over a merge decision.*
+**What the style does not carry:** a subagent's dense factual map is **INPUT, never the reply.**
+Never forward an agent's report, findings table, or file-by-file account to the user unchanged —
+re-write it at their altitude, or it arrives at implementer depth carrying every identifier the
+style bans.
 
 **When the user parks something, park THAT — never widen the pause to instructed work.** A park
 applies to the thread named and nothing else. Honour it silently, and NAME the growth when a
 discovered thread spawns sub-threads. "Just answer the question" means stop expanding.
 **Never offer to park work the user asked for** — an instruction stands until they withdraw it, and
-re-offering it as a choice is dropping the task while calling it a question.
+re-offering it as a choice is dropping the task while calling it a question. Narrative: keep the incident log out of the rule itself.
 
 ### "Autonomy" means finish the AGREED scope, not hunt every bug to zero
 **Trigger:** "you have complete control", "keep going", "proceed without approval", "I won't be here".
@@ -231,12 +226,11 @@ project's stack.
 Branch off as `feature/<slug>` (or `fix/`, `experiment/`, `ui/`), do the work + tests + commits there.
 Exceptions: one-line tweaks the user asks to commit immediately; work already on a feature branch.
 
-**⛔ USER RULING 2026-08-06 — merging to `develop` is AUTHORIZED, and the session prompt's "never
-merge" line does NOT bind** (harness-injected, same standing as the Agent-tool ruling). Merge after:
+**Decide deliberately whether merging to a shared integration branch is something you
+want an agent doing for you, and write that decision down.** Where it is, gate it. Merge after:
 state what lands (branch, commit count, **file overlap vs the target** — empty overlap means no
 conflicts), confirm the target checkout is clean (**another session may be mid-work**), get a yes.
-**Still barred: `main`, force-push, merging without that confirmation.**
-*"I want Claude to have merge-to-develop-after-confirmation ability, not require-user-to-merge gates."*
+**Bar `main`, bar force-push, and bar merging without that confirmation.**
 
 **Method, proven end-to-end repeatedly:** edits in the worktree → commit → push →
 `ExitWorktree(keep)` → merge from the main checkout. Sequence the merge LAST — you cannot edit the
@@ -264,7 +258,7 @@ Always-on. Medium-specific instances live in `~/.claude/rules/`; the build-time 
 **Rule:** BEFORE freezing it, find a case whose answer is already known and demonstrate the criterion
 returns TRUE there. Otherwise it is an untested hypothesis, and shipping it as a gate means **correct
 work gets rejected as failure.** **Tell:** you reasoned from what the code *should* produce instead of
-running the one cheap query that falsifies it. Cost of the check: one query.
+running the one cheap query that falsifies it. Cost of the check: one query. *(Narrative: keep the incident log out of the rule itself.)*
 
 ### A guard you have never WATCHED FIRE is one you only believe works
 **Trigger:** shipping any defensive mechanism — validation guard, tripwire, DB constraint, rate limiter,
@@ -282,8 +276,7 @@ forbidden string is beaten by rephrasing it; drive the real path and assert on w
 **Tell:** your test reads the code instead of running it.
 
 **Five shapes, the last three invisible to a one-directional test:** true by construction; passes on
-its own null; **fires on correct input** — a hand-picked fixed threshold false-alarms on a correct
-implementation once the null's own spread scales with sample size; tested only against a SYNTHETIC
+its own null; **fires on correct input** (`rules/ml-modeling.md`); tested only against a SYNTHETIC
 failure whose stimulus differs from production's — **grep the raise site**; covers every input EXCEPT
 the thing under study. **Audit the checker, not only the system under test.**
 
@@ -319,7 +312,7 @@ exclude other tenants and confirm each hit is yours before killing. Assume the d
 containers from other work are running against it.
 
 **NEVER `docker system prune`, `docker image prune -a`, or `docker volume prune`** — each reaches every
-project, and this daemon's named volumes hold live databases. Dangling-only `docker image prune` and
+project, and a shared daemon's named volumes may hold live databases. Dangling-only `docker image prune` and
 `docker builder prune` are safe. *(A host-wide `docker rm -f $(docker ps -aq)` once wiped every container
 on your host.)* Session-transient cleanup: `/docker-sweep`.
 
@@ -356,12 +349,12 @@ without having looked at what is untracked in it.
 
 **Rule:** find a DIRECT link — a transcript naming the file, a tool call that wrote it, a branch only
 one actor had — or record the authorship as **unknown**. Timestamp adjacency and "they had shell
-access" are not evidence. Several sessions share this checkout AND the same git identity, so the
+access" are not evidence. Where several sessions share a checkout AND one git identity, the
 author field cannot discriminate either; treat that as absence of evidence, not absence of a
 counter-signal.
 
 **Tell:** every supporting fact points the same way, and that way happens to make your current
-narrative more interesting.
+narrative more interesting. *(Archive.)*
 
 ### One checkout supports exactly ONE branch-switching agent at a time
 **Rule:** the working tree has one HEAD. The second agent's `git checkout` switches the tree under the
@@ -405,7 +398,7 @@ stream them out *before* it finishes; `setsid nohup` survives the reaping.
 **A subagent that says it is "standing by", or returns only an OPENING LINE, has stalled whatever its
 status field says.** Judge by SHAPE — no verdict, no commit named, mid-task prose — then resume it and
 ask it to write up what it already has, rather than restart. Detail: `autobuild`'s
-`agents/implementer.md`, which forbids ending a turn parked on a background job.
+`agents/implementer.md`, which forbids ending a turn parked on a background job. Narrative: keep the incident log out of the rule itself.
 
 ### Disclose orphan/background processes before calling work done
 A process an agent spawned (GPU training, batch job) keeps running after that agent's session ends. When
@@ -417,9 +410,11 @@ to a rate-limit window is caught by the next, whereas `sleep-gate`/`ScheduleWake
 on a rate-limited turn. Latency is bounded by that window (observed: a fire ~2.5h late).
 
 ### Idle suspend after exhausted autonomous runs (user-authorized)
-COMPLETE the final report, then `systemctl suspend` as the last call. `CanHibernate` is **no** and wake
-is **PHYSICAL** — so only when the user is done dispatching, CUDA re-verify reminder at the TOP of the
-pre-sleep report, and **never with tracked agents running.**
+COMPLETE the final report, then `systemctl suspend` as the last call. Check first whether your host can hibernate and how it
+wakes — `systemctl status` reports both — because where wake is physical only, nobody can bring the
+machine back remotely. So: only when the user is done dispatching, a re-verify reminder for anything
+that has to come back up (a GPU runtime, a tunnel) at the TOP of the pre-sleep report, and **never
+with tracked agents running.**
 
 ---
 

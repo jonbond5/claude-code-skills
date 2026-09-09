@@ -39,9 +39,19 @@ kind, and it is a blocker.
 ## Running the tests
 
 Most of what ships here is prose — skill and agent definitions that instruct an agent rather than
-execute. There is no repo-wide suite to run, and `autobuild` in particular ships no executable code
-at all: it once had a hook-based runtime with two conformance suites, and both were deleted when the
-runtime was, because the runtime's own state file made two concurrent runs impossible.
+execute. There is no repo-wide suite to run. What executable code there is lives in `autobuild`'s
+`scripts/`, and it has its own suite:
+
+```bash
+python3 plugins/autobuild/tests/test_gates.py
+```
+
+That code is deliberately narrow. `autobuild` once had a hook-based runtime, and it was deleted
+because its per-project state file made two concurrent runs impossible — a Stop hook blocked
+unrelated sessions in the same project from ending a turn. What came back is not that: the scripts
+are gates a recipe invokes by path and that exit when they are done. There is no state file, no lock
+directory, no session hook and nothing that outlives the run that called it. A change that
+reintroduces any of those is the thing to argue for explicitly rather than slip in.
 
 So the bar depends on what you are changing:
 
@@ -51,9 +61,10 @@ So the bar depends on what you are changing:
   the PR what you ran it against and what it did — a transcript excerpt is worth more than an
   assertion that it reads better.
 
-If you are proposing that `autobuild` grow executable code again, expect that to be the main topic
-of review rather than a detail: the release pipeline refuses to publish executable code in that
-plugin unless a passing suite ships with it.
+The release pipeline refuses to publish executable code in that plugin unless a passing suite ships
+alongside it, and it runs the suite against the redacted artefact rather than the source — so a
+change that breaks a script only once it is published still fails the release rather than reaching
+anyone.
 
 ## Style
 
@@ -68,6 +79,10 @@ reasoned, do not let it inherit the word "measured".
 ## Reporting a leak
 
 If you find anything in this repository that looks like a private hostname, an internal path, a
-credential, or a project name that should not be public: please open an issue without quoting the
-value, or email the address on the owner's GitHub profile. The export pipeline has a leak gate, but
-a gate only catches the categories someone thought to write down.
+credential, or a project name that should not be public: please report it privately through GitHub's
+**Report a vulnerability** button under this repository's Security tab, which opens a draft advisory
+only the maintainer can see. Please do not quote the value in a public issue.
+
+The export pipeline has a leak gate and it is the reason there is little to find — but a gate only
+catches the categories someone thought to write down, and every category in it was added after
+something got past it.

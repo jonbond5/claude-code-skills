@@ -190,6 +190,17 @@ Rebuild project-level surfaces from current state — this session sees the whol
 user-level surfaces **surgically**: insert or sharpen what this run earned, apply relocations and
 compressions, leave every untouched entry byte-for-byte intact.
 
+## Phase 5 — Wiki (optional)
+
+If the project has a wiki presence (`wiki list --prefix <project_name>/`), invoke the **wiki-log**
+skill to append an end-of-session log whose body is this run's summary. Write the summary to a file and
+publish in one shot: `wiki session log --slug <slug> --body-file <path>`. If the project was never
+initialized on the wiki, **skip and say so** — do not initialize as a side effect of `/distill`.
+
+If this run promoted an entry for a genuinely **architectural** reason (category 1 below) rather than a
+footgun fix or procedural default, consider an ADR (`wiki adr new "<title>"`). Most promotions don't
+warrant one; an actual architecture decision does.
+
 ## Final output
 
 One summary, then stop. Deltas only — do not narrate the scan or the critique.
@@ -211,6 +222,7 @@ One summary, then stop. Deltas only — do not narrate the scan or the critique.
     rules files touched         <name>: <lines> / 150
     legacy CRITICAL.md          <migrated N entries | none present | N left, not touched>
 
+  Wiki: <page path | skipped — reason>
   Reminder: project-level surfaces are git-tracked — commit when ready.
 ```
 

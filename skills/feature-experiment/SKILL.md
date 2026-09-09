@@ -210,6 +210,17 @@ reproducible at serve time — an entire candidate family has died here). Extern
 only if the idea needs grounding in what other projects do; availability claims get verified, not
 assumed.
 
+**If an external research agent is dispatched, it inherits the same retrieval rule as everything
+else in this file that touches evidence:** raw bytes (`curl`/`wget`) for anything it will quote or
+cite as grounding, `WebFetch`/`WebSearch` for orientation only — a summarizing fetch tool's answer
+is a reconstruction, not a citation. It works alone; a research agent that delegates its own
+citation-checking and relays the sub-agent's find as its own is exactly the fabrication path this
+gate exists to close off. Gate its transcript the same way `autobuild:design` does — the gate script
+and the adjudicating agent live in the `autobuild` skill, not here
+(`~/.claude/skills/autobuild/scripts/process-audit-gate.sh --transcript <path>`, adjudicated by
+dispatching its `transcript-auditor` agent on any flag) — before folding an availability claim into
+the pre-registration.
+
 ## Phase 2 — Design + independent design review (3-round bound)
 
 An **architect agent** drafts the pre-registration; **independent reviewer agents** attack it;
@@ -326,6 +337,14 @@ the prereg(s), the verdict doc, the raw results, and read access to the code. Tw
 Each verdict cell gets classified: **CONFIRMED** (trustworthy as stated) or **UNCONFIRMED** with
 the named defect. Cross-check reviewer citations against sources before acting (agents have
 fabricated spec references here).
+
+**The reviewers themselves are bound by the same rule they are auditing for.** Anything a reviewer
+quotes or cites as evidence must come from a command it ran or a file it read — raw retrieval, never
+a summarizing fetch tool standing in for the source. A reviewer never delegates a sub-check to
+another agent and reports the result as its own finding, and never writes "I verified/confirmed
+this myself" unless a call in its own transcript did it. Apply this same bar when reading the
+reviewers' own report: a citation the reviewer never actually retrieved is exactly the defect class
+this phase exists to catch, including in the reviewer.
 
 ## Phase 7 — Refine + re-run (the 3-bound loop)
 

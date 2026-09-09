@@ -7,13 +7,13 @@
   },
   "metadata": {
     "description": "Claude Code plugins for autonomous building, session lifecycle, and agent waiting. Every guard ships with a negative test.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "autobuild",
       "source": "./plugins/autobuild",
-      "description": "Build a feature end to end without intermediate approvals: scope into units, build each in an isolated worktree, verify with standing lenses, and terminate on an independent judge's verdict against the original ask. Bundles `design`, which hardens a discussion into a build-ready handoff."
+      "description": "Build a feature end to end without intermediate approvals: scope into units, build each in an isolated worktree, verify with standing lenses, and terminate on an independent judge's verdict against the original ask. Bundles `design`, which hardens a discussion into a build-ready handoff, and `review`, which grades finished work through independent lenses and returns a checkable verdict."
     },
     {
       "name": "session-lifecycle",

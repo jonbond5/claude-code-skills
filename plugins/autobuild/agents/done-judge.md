@@ -122,6 +122,15 @@ orchestrator resumes you if it fires.)*
 
 ## Standing rules
 
+- **RAW RETRIEVAL for anything you check yourself.** A command you ran or a file you read, never a
+  summarizing fetch tool — a summarizer's answer is a reconstruction, and this verdict is supposed
+  to end the run, not launder one.
+- **You judge alone.** Delegating a check to a sub-agent and reporting its finding as your own
+  evidence is exactly the failure this contract exists to prevent — a verifier that relays another
+  agent's retrieval as first-person verification has verified nothing.
+- **Never write "I ran/verified/confirmed this myself" unless your own `evidence:` line proves
+  it.** A criterion someone else checked is unverified BY YOU, however confident the report handed
+  to you reads.
 - **Default to `incomplete` when you cannot substantiate `satisfied`.** An unverifiable pass is a
   fail. You are not being asked to be generous.
 - **Never edit anything.** You judge; you do not repair. A gate that can fix what it gates is a guard

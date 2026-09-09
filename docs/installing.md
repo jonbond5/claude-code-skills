@@ -30,13 +30,30 @@ cp -r plugins/session-lifecycle/skills/* ~/.claude/skills/
 cp -r plugins/agent-waits/skills/*       ~/.claude/skills/
 ```
 
-`autobuild` is prose and agent definitions — there are no hooks to register and no runtime to
-install, so the manual copy is a complete install rather than a degraded one. The plugin route is
-still easier to update.
+`autobuild` is prose, agent definitions, and a set of gate scripts the recipes invoke by path.
+There is still no hook to register, no state file and no daemon — nothing runs unless a recipe calls
+it — so the manual copy is a complete install rather than a degraded one. The plugin route is still
+easier to update.
 
-Its subagents (`implementer`, `skeptic`, `done-judge` and the rest) live in `agents/`. If you copy
-the tree manually, keep that directory: the recipes dispatch those agents by name, and a missing one
-fails at the point of use rather than at install time.
+Copy the whole tree, not a subset. Three directories are load-bearing and a missing one fails at the
+point of use rather than at install time:
+
+- `agents/` — the subagents (`implementer`, `skeptic`, `done-judge` and the rest) that the recipes
+  dispatch by name.
+- `scripts/` — the gates. The recipes invoke these through `${CLAUDE_PLUGIN_ROOT}/scripts/`, which
+  resolves inside the installed tree, so they need no separate registration.
+- `workflows/` — two workflow scripts invoked **by name**, which resolves from `~/.claude/workflows/`
+  rather than from the plugin. Copy them across as well:
+
+```bash
+mkdir -p ~/.claude/workflows
+cp plugins/autobuild/workflows/*.mjs ~/.claude/workflows/
+```
+
+  Skipping that step leaves the by-name invocation resolving to nothing, or worse to an older copy.
+  `scripts/suite-check.sh` compares the two locations and fails if they have drifted apart — that
+  check exists because a stale fork served every by-name invocation for two weeks with nothing
+  reporting it.
 
 ## Installing the rules
 
@@ -66,8 +83,18 @@ into your own `CLAUDE.md` unread is how that file becomes long enough to stop be
 
 ## Checking it works
 
-`autobuild` ships no executable code, so there is no suite to run against it. Check the install the
-way you would use it: ask for something small and watch where it goes.
+`autobuild` ships a conformance suite for its gate scripts. Run it first — it needs only `git`,
+`bash` and `python3`, and it takes a few seconds:
+
+```bash
+python3 plugins/autobuild/tests/test_gates.py
+```
+
+Every case in it drives a gate in both directions: once with a constructed violation, asserting the
+gate refuses, and once with legitimate input, asserting it stays quiet. A guard that only ever sees
+good input passes the same test whether it works or is switched off entirely.
+
+Then check the install the way you would use it: ask for something small and watch where it goes.
 
 ```
 Use the autobuild skill to add a --version flag to this CLI.

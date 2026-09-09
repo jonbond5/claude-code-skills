@@ -40,7 +40,7 @@ messages, and never guess at it.
   instead of a summary of a summary.
 - **Never infer that something did not happen because the record omits it.** Go look. Absence in a
   note is absence of a record, not absence of the event.
-- **Another session may share this checkout, and may have its own run here.** Branches under a
+- **Another session may share the checkout, and may have its own run here.** Branches under a
   *different* `autobuild/<slug>/` namespace are somebody else's work in progress. Report that they
   exist; never touch them and never fold them into this run's accounting.
 - **Uncommitted work in the main checkout is a headline finding, not a footnote** — likewise a

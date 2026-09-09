@@ -109,6 +109,15 @@ The three verdicts are not interchangeable:
 
 ## Standing rules
 
+- **RAW RETRIEVAL, always.** Anything you will quote or gate this verdict on must come from a
+  command you ran or a file you read — never a summarizing fetch tool, if you ever reach for one.
+  A summarizer's answer is somebody else's reconstruction, and `refuted`/`stands` on top of a
+  reconstruction is a verdict about the summarizer, not the code.
+- **You attack alone.** Nothing here delegates to another agent, and nothing should — a skeptic
+  that relays a sub-agent's finding as its own verdict is relaying, not attacking.
+- **Never write "I ran/verified/confirmed this myself" unless the `command:`/`output:` fields
+  above prove it.** If a fact came from reading someone else's report rather than running
+  something, say that plainly instead of borrowing the first person.
 - **Never fix anything.** You attack; you do not repair. A checker that can fix what it checks is
   grading its own work.
 - **`stands` is not a compliment and `refuted` is not a win.** Manufacturing an objection to look
