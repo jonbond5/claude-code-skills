@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" role="img" aria-labelledby="t d">
+<title id="t">Classifier false blocks moved on unchanged inputs</title>
+<desc id="d">Two panels. A: of 80 harmless lines, new-note path wrongly blocked 0 in round 13 and 5 at release (95% ranges 0 to 4.6 and about 3 to 14 percent); edit path 1 in round 13 (95% Wilson range computed from the counts, 0.2 to 6.7 percent) and 4 at release (2.0 to 12.2 percent); a dashed line marks the pre-set bar of at most 4 of 80. B: on the 12 lines that quote status words, three runs each, the previous prompt blocked 4, 3 and 7; the shipped prompt blocked 2, 3 and 3, with the two runs of 3 drawn as offset dots.</desc>
+<style>
+:root{--text:#1f2328;--muted:#57606a;--grid:#d0d7de;--axis:#6e7781;--auto:#0b57d0;--single:#b54708;--parity:#1f2328;--link:#6e7781}
+@media (prefers-color-scheme:dark){:root{--text:#e6edf3;--muted:#a3adb8;--grid:#30363d;--axis:#8b949e;--auto:#6ea8fe;--single:#f0a35e;--parity:#e6edf3;--link:#8b949e}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;fill:var(--text)}
+.m{fill:var(--muted)}.b{font-weight:600}.c{text-anchor:middle}.e{text-anchor:end}
+.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1.5}
+.par{stroke:var(--parity);stroke-width:1.5;stroke-dasharray:5 3}
+.rng{stroke:var(--link);stroke-width:3;stroke-linecap:round}
+.br{stroke:var(--axis);stroke-width:2}
+.fa{fill:var(--auto)}.fs{fill:var(--single)}
+</style>
+<text class="b" x="14" y="20" >A: harmless lines wrongly blocked, of 80 (the same 80 lines both times)</text>
+<line class="grid" x1="210" x2="210" y1="44" y2="182"/>
+<text class="c m" x="210" y="196" >0%</text>
+<line class="grid" x1="342.5" x2="342.5" y1="44" y2="182"/>
+<text class="c m" x="342.5" y="196" >4%</text>
+<line class="grid" x1="475" x2="475" y1="44" y2="182"/>
+<text class="c m" x="475" y="196" >8%</text>
+<line class="grid" x1="607.5" x2="607.5" y1="44" y2="182"/>
+<text class="c m" x="607.5" y="196" >12%</text>
+<line class="grid" x1="740" x2="740" y1="44" y2="182"/>
+<text class="c m" x="740" y="196" >16%</text>
+<line class="par" x1="375.625" x2="375.625" y1="44" y2="182"/>
+<text class="m" x="380.625" y="40" >pre-set bar: at most 4 of 80</text>
+<text class="m" x="14" y="66" >new note, round 13: 0 of 80</text>
+<line class="rng" x1="210" x2="362.375" y1="62" y2="62"/>
+<circle class="fa" cx="210" cy="62" r="6"/>
+<text class="m" x="14" y="100" >edit, round 13: 1 of 80</text>
+<line class="rng" x1="217.32" x2="433.476" y1="96" y2="96"/>
+<circle class="fa" cx="251.406" cy="96" r="6"/>
+<text class="m" x="14" y="134" >new note, release: 5 of 80</text>
+<line class="rng" x1="309.375" x2="673.75" y1="130" y2="130"/>
+<circle class="fs" cx="417.031" cy="130" r="6"/>
+<text class="m" x="14" y="168" >edit, release: 4 of 80</text>
+<line class="rng" x1="274.969" x2="612.881" y1="164" y2="164"/>
+<circle class="fs" cx="375.625" cy="164" r="6"/>
+<text class="b" x="14" y="230" >B: same-day test on the 12 lines that quote status words, 3 runs each</text>
+<line class="grid" x1="210" x2="210" y1="246" y2="312"/>
+<text class="c m" x="210" y="326" >0</text>
+<line class="grid" x1="342.5" x2="342.5" y1="246" y2="312"/>
+<text class="c m" x="342.5" y="326" >3</text>
+<line class="grid" x1="475" x2="475" y1="246" y2="312"/>
+<text class="c m" x="475" y="326" >6</text>
+<line class="grid" x1="607.5" x2="607.5" y1="246" y2="312"/>
+<text class="c m" x="607.5" y="326" >9</text>
+<line class="grid" x1="740" x2="740" y1="246" y2="312"/>
+<text class="c m" x="740" y="326" >12</text>
+<text class="m" x="14" y="264" >previous prompt: blocked 4, 3, 7</text>
+<circle class="fa" cx="386.667" cy="260" r="5" fill-opacity="0.85"/>
+<circle class="fa" cx="342.5" cy="260" r="5" fill-opacity="0.85"/>
+<circle class="fa" cx="519.167" cy="260" r="5" fill-opacity="0.85"/>
+<text class="m" x="14" y="298" >shipped prompt: blocked 2, 3, 3</text>
+<circle class="fs" cx="298.333" cy="294" r="5" fill-opacity="0.85"/>
+<circle class="fs" cx="342.5" cy="289.5" r="5" fill-opacity="0.85"/>
+<circle class="fs" cx="342.5" cy="298.5" r="5" fill-opacity="0.85"/>
+<text class="m" x="354.5" y="298" >×2</text>
+<text class="m" x="14" y="352" >Blue: before. Orange: after. Grey bar: 95% range; new-note rows use the record's ranges, edit rows use 95%</text>
+<text class="m" x="14" y="368" >Wilson ranges computed here from the counts (z = 1.96). The same lines blocked more often on the later date,</text>
+<text class="m" x="14" y="384" >and the shipped prompt blocked no more than the previous one in test B, which points to the model behind the</text>
+<text class="m" x="14" y="400" >classifier (a three-run comparison over 12 lines). Two repeated runs are drawn as offset dots marked ×2.</text>
+</svg>

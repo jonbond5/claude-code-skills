@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 384" role="img" aria-labelledby="t d">
+<title id="t">Blocking findings per review, reviews 1 to 13</title>
+<desc id="d">Bar chart. Blocking findings per independent review, reviews 1 to 13: 3, 2, 3, 2, 2, 2, 1, 2, 3, 3, 3, 3, 4, 33 in all. Reviews 8 to 13 counted only findings inside the stated threat model. Below the axis, three brackets show where each class of blocker was found: verdict semantics and the memory guard in reviews 1 to 3, the reproducer fingerprint in reviews 2 to 6, retirement handling in reviews 7 to 13. The classes narrowed; the counts did not fall.</desc>
+<style>
+:root{--text:#1f2328;--muted:#57606a;--grid:#d0d7de;--axis:#6e7781;--auto:#0b57d0;--single:#b54708;--parity:#1f2328;--link:#6e7781}
+@media (prefers-color-scheme:dark){:root{--text:#e6edf3;--muted:#a3adb8;--grid:#30363d;--axis:#8b949e;--auto:#6ea8fe;--single:#f0a35e;--parity:#e6edf3;--link:#8b949e}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;fill:var(--text)}
+.m{fill:var(--muted)}.b{font-weight:600}.c{text-anchor:middle}.e{text-anchor:end}
+.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1.5}
+.par{stroke:var(--parity);stroke-width:1.5;stroke-dasharray:5 3}
+.rng{stroke:var(--link);stroke-width:3;stroke-linecap:round}
+.br{stroke:var(--axis);stroke-width:2}
+.fa{fill:var(--auto)}.fs{fill:var(--single)}
+</style>
+<text class="b" x="40" y="20" >Blocking findings per independent review</text>
+<rect class="fa" x="40" y="30" width="10" height="10"/>
+<text x="55" y="39" >reviews 1 to 7</text>
+<rect class="fs" x="150" y="30" width="10" height="10"/>
+<text x="165" y="39" >reviews 8 to 13</text>
+<line class="grid" x1="40" x2="346" y1="230" y2="230"/>
+<text class="m e" x="32" y="234" >0</text>
+<line class="grid" x1="40" x2="346" y1="187.5" y2="187.5"/>
+<text class="m e" x="32" y="191.5" >1</text>
+<line class="grid" x1="40" x2="346" y1="145" y2="145"/>
+<text class="m e" x="32" y="149" >2</text>
+<line class="grid" x1="40" x2="346" y1="102.5" y2="102.5"/>
+<text class="m e" x="32" y="106.5" >3</text>
+<line class="grid" x1="40" x2="346" y1="60" y2="60"/>
+<text class="m e" x="32" y="64" >4</text>
+<line class="axis" x1="40" x2="346" y1="230" y2="230"/>
+<rect class="fa" x="44.4723" y="102.5" width="14.5938" height="127.5"/>
+<text class="c b" x="51.7692" y="97.5" >3</text>
+<text class="c m" x="51.7692" y="246" >1</text>
+<rect class="fa" x="68.0108" y="145" width="14.5938" height="85"/>
+<text class="c b" x="75.3077" y="140" >2</text>
+<text class="c m" x="75.3077" y="246" >2</text>
+<rect class="fa" x="91.5492" y="102.5" width="14.5938" height="127.5"/>
+<text class="c b" x="98.8462" y="97.5" >3</text>
+<text class="c m" x="98.8462" y="246" >3</text>
+<rect class="fa" x="115.088" y="145" width="14.5938" height="85"/>
+<text class="c b" x="122.385" y="140" >2</text>
+<text class="c m" x="122.385" y="246" >4</text>
+<rect class="fa" x="138.626" y="145" width="14.5938" height="85"/>
+<text class="c b" x="145.923" y="140" >2</text>
+<text class="c m" x="145.923" y="246" >5</text>
+<rect class="fa" x="162.165" y="145" width="14.5938" height="85"/>
+<text class="c b" x="169.462" y="140" >2</text>
+<text class="c m" x="169.462" y="246" >6</text>
+<rect class="fa" x="185.703" y="187.5" width="14.5938" height="42.5"/>
+<text class="c b" x="193" y="182.5" >1</text>
+<text class="c m" x="193" y="246" >7</text>
+<rect class="fs" x="209.242" y="145" width="14.5938" height="85"/>
+<text class="c b" x="216.538" y="140" >2</text>
+<text class="c m" x="216.538" y="246" >8</text>
+<rect class="fs" x="232.78" y="102.5" width="14.5938" height="127.5"/>
+<text class="c b" x="240.077" y="97.5" >3</text>
+<text class="c m" x="240.077" y="246" >9</text>
+<rect class="fs" x="256.318" y="102.5" width="14.5938" height="127.5"/>
+<text class="c b" x="263.615" y="97.5" >3</text>
+<text class="c m" x="263.615" y="246" >10</text>
+<rect class="fs" x="279.857" y="102.5" width="14.5938" height="127.5"/>
+<text class="c b" x="287.154" y="97.5" >3</text>
+<text class="c m" x="287.154" y="246" >11</text>
+<rect class="fs" x="303.395" y="102.5" width="14.5938" height="127.5"/>
+<text class="c b" x="310.692" y="97.5" >3</text>
+<text class="c m" x="310.692" y="246" >12</text>
+<rect class="fs" x="326.934" y="60" width="14.5938" height="170"/>
+<text class="c b" x="334.231" y="55" >4</text>
+<text class="c m" x="334.231" y="246" >13</text>
+<text class="c m" x="193" y="263" >Review number (total 33 findings)</text>
+<line class="br" x1="43" x2="107.615" y1="288" y2="288"/>
+<text class="m" x="43" y="304" >verdict semantics, memory guard (reviews 1 to 3)</text>
+<line class="br" x1="66.5385" x2="178.231" y1="322" y2="322"/>
+<text class="m" x="66.5385" y="338" >reproducer fingerprint (reviews 2 to 6)</text>
+<line class="br" x1="184.231" x2="343" y1="356" y2="356"/>
+<text class="m e" x="343" y="372" >retirement handling (reviews 7 to 13)</text>
+</svg>

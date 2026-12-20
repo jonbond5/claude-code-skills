@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" role="img" aria-labelledby="t d">
+<title id="t">Memory guard recall, own lines versus held-out lines</title>
+<desc id="d">Dot chart, five rows. Share of status-claim lines caught. First hook: 19 of 19 on the builder's own lines, 15 of 40 on held-out lines. Rebuilt guard: 40 of 40 on the builder's development set, 18 of 60 on the first held-out corpus (diagnostic only). Isolated-classifier guard, pre-registered run: 79 of 80 on a second held-out corpus, 95% range 93.3 to 99.8 percent. The release re-measure also gave 79 of 80 on new notes.</desc>
+<style>
+:root{--text:#1f2328;--muted:#57606a;--grid:#d0d7de;--axis:#6e7781;--auto:#0b57d0;--single:#b54708;--parity:#1f2328;--link:#6e7781}
+@media (prefers-color-scheme:dark){:root{--text:#e6edf3;--muted:#a3adb8;--grid:#30363d;--axis:#8b949e;--auto:#6ea8fe;--single:#f0a35e;--parity:#e6edf3;--link:#8b949e}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;fill:var(--text)}
+.m{fill:var(--muted)}.b{font-weight:600}.c{text-anchor:middle}.e{text-anchor:end}
+.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1.5}
+.par{stroke:var(--parity);stroke-width:1.5;stroke-dasharray:5 3}
+.rng{stroke:var(--link);stroke-width:3;stroke-linecap:round}
+.br{stroke:var(--axis);stroke-width:2}
+.fa{fill:var(--auto)}.fs{fill:var(--single)}
+</style>
+<text class="b" x="14" y="20" >Memory guard: share of status-claim lines caught</text>
+<circle class="fs" cx="20" cy="36" r="5"/>
+<text x="30" y="40" >measured on the builder's own lines</text>
+<circle class="fa" cx="250" cy="36" r="5"/>
+<text x="260" y="40" >measured on held-out lines</text>
+<line class="grid" x1="284" x2="284" y1="62" y2="262"/>
+<text class="c m" x="284" y="278" >0%</text>
+<line class="grid" x1="379" x2="379" y1="62" y2="262"/>
+<text class="c m" x="379" y="278" >25%</text>
+<line class="grid" x1="474" x2="474" y1="62" y2="262"/>
+<text class="c m" x="474" y="278" >50%</text>
+<line class="grid" x1="569" x2="569" y1="62" y2="262"/>
+<text class="c m" x="569" y="278" >75%</text>
+<line class="grid" x1="664" x2="664" y1="62" y2="262"/>
+<text class="c m" x="664" y="278" >100%</text>
+<text class="m" x="14" y="82" >First hook; builder's own set</text>
+<text class="b" x="678" y="82" >19 of 19</text>
+<circle class="fs" cx="664" cy="78" r="6"/>
+<text class="m" x="14" y="122" >First hook; held-out lines</text>
+<text class="b" x="678" y="122" >15 of 40</text>
+<circle class="fa" cx="426.5" cy="118" r="6"/>
+<text class="m" x="14" y="162" >Rebuilt guard; builder's development set</text>
+<text class="b" x="678" y="162" >40 of 40</text>
+<circle class="fs" cx="664" cy="158" r="6"/>
+<text class="m" x="14" y="202" >Rebuilt guard; first held-out corpus (later contaminated)</text>
+<text class="b" x="678" y="202" >18 of 60</text>
+<circle class="fa" cx="398" cy="198" r="6"/>
+<text class="m" x="14" y="242" >Isolated-classifier guard, pre-registered run</text>
+<text class="b" x="678" y="242" >79 of 80</text>
+<line class="rng" x1="638.54" x2="663.24" y1="238" y2="238"/>
+<circle class="fa" cx="659.25" cy="238" r="6"/>
+<text class="m" x="14" y="300" >Grey bar: 95% range, given only for the last row. The first hook and the rebuilt guard are different</text>
+<text class="m" x="14" y="316" >builds; the first held-out corpus was later found to share one line with the builder's development set</text>
+<text class="m" x="14" y="332" >and is diagnostic only. The release re-measure also gave 79 of 80 on new notes.</text>
+</svg>

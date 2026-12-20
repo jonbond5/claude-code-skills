@@ -1,0 +1,6 @@
+row,kind,lines_caught,lines_total,range95_low_pct,range95_high_pct,numbers_ids
+First hook; builder's own set,in-sample (builder-measured),19,19,,,FINDINGS 9 F21
+First hook; held-out lines,held-out,15,40,,,N6.3
+Rebuilt guard; builder's development set,in-sample (builder-measured),40,40,,,N6.18
+Rebuilt guard; first held-out corpus (later contaminated),held-out (diagnostic only),18,60,,,N6.18
+"Isolated-classifier guard, pre-registered run",held-out,79,80,93.3,99.8,N6.23
