@@ -122,7 +122,7 @@ From `docs/e1/prereg/reckon6-params.json`, block `bundle`: hash `1624927f9a7ad55
 
 ## 6. Pre-registration commit
 
-`git log -1 --format='%H %cI' 54911b6` printed `54911b66feee1028a556defda80445f6aea9175c 2026-11-17T21:53:02-05:00` (that is 2026-11-18T02:53:02Z). The first scored run started 2026-11-18T02:53:41Z.
+`git log -1 --format='%H %cI' 54911b6` printed `54911b66feee1028a556defda80445f6aea9175c` with a commit time of 2026-11-18T02:53:02Z (given here in UTC). The first scored run started 2026-11-18T02:53:41Z.
 
 ## 7. Leakage verdicts
 
