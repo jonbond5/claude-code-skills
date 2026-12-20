@@ -15,7 +15,7 @@ paths:
 
 # Writing code — always-on hygiene, relocated from CLAUDE.md
 
-These three were situational-looking but their trigger is **editing source**, so they load here instead of
+These were situational-looking but their trigger is **editing source**, so they load here instead of
 in every session. Narratives: a separate incident log.
 
 ## A value WRITTEN at one line and READ at zero is invisible to every test you'd write
@@ -64,8 +64,6 @@ contradicted this config's own autonomy rules. The honesty half — independent 
 self-generated fixtures — is the part that was doing the work, and it is strengthened above.)*
 
 ---
-
-## Safety & shared state
 
 ## Mirror existing patterns before introducing new ones
 On any "add X" task, scan for analogous patterns (error handling, logging, test structure, route

@@ -1,0 +1,51 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 45,
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && PYTHONPATH=\"${CLAUDE_PLUGIN_ROOT}/skills/bug-ledger\" python3 -m bug_ledger session-brief"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 90,
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/bug-ledger/hooks/memory_guard.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 90,
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/bug-ledger/hooks/memory_guard.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 90,
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/bug-ledger/hooks/memory_guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: implement-plan
-description: Build a plan that already exists. Takes ANY implementation plan (from /harden-plan, /project-to-plan, the autobuild plugin's design skill, or an ad-hoc one) and deploys implementers — in parallel worktrees when the work is disjoint — plus a verification pass that checks every acceptance criterion and then tries to refute each claimed pass. Use when you have a plan and want it BUILT with you in the loop. Does not design — if the plan needs challenging first, run /harden-plan. For unattended build-to-verdict runs, use the autobuild plugin instead.
+description: Build a plan that already exists. Takes ANY implementation plan (from /harden-plan, /project-to-plan, the retired autobuild plugin's design skill (autobuild was retired 2026-11-16 and is not available), or an ad-hoc one) and deploys implementers — in parallel worktrees when the work is disjoint — plus a verification pass that checks every acceptance criterion and then tries to refute each claimed pass. Use when you have a plan and want it BUILT with you in the loop. Does not design — if the plan needs challenging first, run /harden-plan. Unattended build-to-verdict runs used to go to the autobuild plugin (autobuild was retired 2026-11-16 and is not available); orchestrate them directly with the Agent and Workflow tools.
 argument-hint: [plan-path]
 disable-model-invocation: true
 ---
@@ -9,20 +9,20 @@ disable-model-invocation: true
 
 Build a plan that already exists. This skill does **not** design.
 
-## This skill or the autobuild plugin?
+## This skill or the (retired) autobuild plugin?
 
-The `autobuild` plugin in this repo covers the same ground autonomously: it plans, builds in
+**The `autobuild` plugin was retired 2026-11-16 and is not available; this section is historical.** It covered the same ground autonomously: it plans, builds in
 worktree-isolated units, verifies adversarially, and stops only when an independent judge says the
 original ask is satisfied — it does not come back for approval, and it arbitrates mid-run
 discoveries itself. This skill is the **attended** alternative. Same worktree isolation, same
 refute-the-pass verification, but the human stays in the loop: a plan that turns out to be wrong is
 a stop-and-surface here, never a silent rewrite or an arbitrated scope change, and nothing lands on
-your branch unless you ask. Use `autobuild` to hand off an ask and come back to a verdict. Use this
+your branch unless you ask. Autobuild was for handing off an ask and coming back to a verdict. Use this
 when you hold a plan you have already reviewed and want it executed exactly as written, with every
 deviation surfaced.
 
 The frontmatter sets `disable-model-invocation: true` deliberately — you type this skill, plan in
-hand. A build-shaped request in free conversation should route to `autobuild` if it is installed.
+hand. A build-shaped request in free conversation should be orchestrated directly with the Agent and Workflow tools (autobuild was retired 2026-11-16 and is not available).
 
 ## Input
 
@@ -144,8 +144,8 @@ If a criterion failed, **say so plainly with the output — do not hedge.**
 ## Do NOT
 
 - **Do not redesign the plan mid-build.** A plan that turns out to be wrong is a **STOP-and-surface**,
-  not a silent rewrite. (This is the deliberate difference from `autobuild`, which arbitrates and
-  continues.)
+  not a silent rewrite. (This is the deliberate difference from `autobuild` (autobuild was retired 2026-11-16 and is not available), which arbitrated and
+  continued.)
 - **Do not expand beyond the CHANGES list.**
 - **Do not commit to the user's branch or push unless the user asks.** Implementer commits inside
   their own worktree branches are execution mechanics, not an exception to this.

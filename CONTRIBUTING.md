@@ -38,20 +38,8 @@ kind, and it is a blocker.
 
 ## Running the tests
 
-Most of what ships here is prose — skill and agent definitions that instruct an agent rather than
-execute. There is no repo-wide suite to run. What executable code there is lives in `autobuild`'s
-`scripts/`, and it has its own suite:
-
-```bash
-python3 plugins/autobuild/tests/test_gates.py
-```
-
-That code is deliberately narrow. `autobuild` once had a hook-based runtime, and it was deleted
-because its per-project state file made two concurrent runs impossible — a Stop hook blocked
-unrelated sessions in the same project from ending a turn. What came back is not that: the scripts
-are gates a recipe invokes by path and that exit when they are done. There is no state file, no lock
-directory, no session hook and nothing that outlives the run that called it. A change that
-reintroduces any of those is the thing to argue for explicitly rather than slip in.
+Most of what ships here is prose — skill definitions that instruct an agent rather than execute.
+There is no repo-wide suite to run.
 
 So the bar depends on what you are changing:
 
@@ -61,10 +49,20 @@ So the bar depends on what you are changing:
   the PR what you ran it against and what it did — a transcript excerpt is worth more than an
   assertion that it reads better.
 
-The release pipeline refuses to publish executable code in that plugin unless a passing suite ships
-alongside it, and it runs the suite against the redacted artefact rather than the source — so a
-change that breaks a script only once it is published still fails the release rather than reaching
-anyone.
+The two plugins that ship executable code each carry a suite, run from the repository root:
+
+```
+bash plugins/agent-waits/tests/test_sleep_gate.sh        # needs bash and git
+python3 plugins/session-lifecycle/tests/test_close_session.py
+```
+
+Both run in a temporary HOME, touch nothing real, print `PASS`/`FAIL` per case, and exit non-zero
+if any case fails.
+
+The release pipeline applies one rule to every plugin: if a plugin ships executable code, it must
+ship a passing suite under its `tests/`, and the suite is run against the redacted artefact rather
+than the source — so a change that breaks a script only once it is published still fails the release
+rather than reaching anyone.
 
 ## Style
 

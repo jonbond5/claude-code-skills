@@ -4,9 +4,9 @@
 
 ```
 /plugin marketplace add jonbond5/claude-code-skills
-/plugin install autobuild
 /plugin install session-lifecycle
 /plugin install agent-waits
+/plugin install bug-ledger
 ```
 
 Install only what you want — the three plugins are independent.
@@ -22,38 +22,16 @@ Clone, then copy the skill directories into your own skills folder:
 git clone https://github.com/jonbond5/claude-code-skills.git
 cd claude-code-skills
 
-# autobuild is plugin-shaped; copy the whole tree
-cp -r plugins/autobuild ~/.claude/skills/autobuild
-
-# the other two are plain skill directories
+# these two plugins are plain skill directories
 cp -r plugins/session-lifecycle/skills/* ~/.claude/skills/
 cp -r plugins/agent-waits/skills/*       ~/.claude/skills/
 ```
 
-`autobuild` is prose, agent definitions, and a set of gate scripts the recipes invoke by path.
-There is still no hook to register, no state file and no daemon — nothing runs unless a recipe calls
-it — so the manual copy is a complete install rather than a degraded one. The plugin route is still
-easier to update.
+For those two there is no hook to register, no state file and no daemon, so the manual copy is a
+complete install rather than a degraded one. The plugin route is still easier to update.
 
-Copy the whole tree, not a subset. Three directories are load-bearing and a missing one fails at the
-point of use rather than at install time:
-
-- `agents/` — the subagents (`implementer`, `skeptic`, `done-judge` and the rest) that the recipes
-  dispatch by name.
-- `scripts/` — the gates. The recipes invoke these through `${CLAUDE_PLUGIN_ROOT}/scripts/`, which
-  resolves inside the installed tree, so they need no separate registration.
-- `workflows/` — two workflow scripts invoked **by name**, which resolves from `~/.claude/workflows/`
-  rather than from the plugin. Copy them across as well:
-
-```bash
-mkdir -p ~/.claude/workflows
-cp plugins/autobuild/workflows/*.mjs ~/.claude/workflows/
-```
-
-  Skipping that step leaves the by-name invocation resolving to nothing, or worse to an older copy.
-  `scripts/suite-check.sh` compares the two locations and fails if they have drifted apart — that
-  check exists because a stale fork served every by-name invocation for two weeks with nothing
-  reporting it.
+`bug-ledger` is different: it registers hooks (a session brief and a memory guard), so install it as a
+plugin. A manual copy gives you the skill and CLI but not the hooks.
 
 ## Installing the rules
 
@@ -76,50 +54,27 @@ into your own `CLAUDE.md` unread is how that file becomes long enough to stop be
 ## Requirements
 
 - Claude Code, on Linux or macOS
-- `git`, with worktree support — `autobuild` isolates every implementer in its own worktree
+- `git`
 - `python3` 3.11 or later, for the skills that ship scripts
 - `bash`
 - Docker, optional — only `docker-sweep` uses it
 
 ## Checking it works
 
-`autobuild` ships a conformance suite for its gate scripts. Run it first — it needs only `git`,
-`bash` and `python3`, and it takes a few seconds:
-
-```bash
-python3 plugins/autobuild/tests/test_gates.py
-```
-
-Every case in it drives a gate in both directions: once with a constructed violation, asserting the
-gate refuses, and once with legitimate input, asserting it stays quiet. A guard that only ever sees
-good input passes the same test whether it works or is switched off entirely.
-
-Then check the install the way you would use it: ask for something small and watch where it goes.
-
-```
-Use the autobuild skill to add a --version flag to this CLI.
-```
-
-A healthy run announces the ask it anchored on, scouts the repo once, cuts the work into units, and
-creates branches under `autobuild/<slug>/…` — one worktree per unit, under `.claude/worktrees/`. If
-you see branches and worktrees appear, the plugin is installed and its agents resolved.
-
-Two things are worth knowing before leaving one unattended:
-
-- **Add `.claude/worktrees/` to your `.gitignore` first.** Agent worktrees are created inside the
-  repository, so a later `git add -A` stages each one as an embedded gitlink — a commit that reads
-  clean locally and is broken for everyone who clones it.
-- **Running it headless** (`claude -p`) needs `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`. Print mode
-  otherwise terminates a session after 600 seconds of waiting on background agents, and it exits
-  **0 reporting success** — on a run that may have built only part of the ask and never reached its
-  final judge.
+Type `/sleep-gate` or `/distill` and confirm the skill loads. These plugins are prose and ship no
+scripts of their own, so there is no suite to run.
 
 ## Uninstalling
 
 ```
-/plugin uninstall autobuild
+/plugin uninstall session-lifecycle
+/plugin uninstall agent-waits
+/plugin uninstall bug-ledger
 ```
 
-`autobuild` writes run state under `~/.claude/autobuild/`, `sleep-gate` under `~/.claude/sleep-gate/`,
-and `close-session` under `~/.claude/session-closes/`. Uninstalling leaves those in place; remove
-them by hand if you want the state gone.
+`sleep-gate` writes state under `~/.claude/sleep-gate/` and `close-session` under
+`~/.claude/session-closes/`. Uninstalling leaves those in place; remove them by hand if you want the
+state gone.
+
+If you installed `autobuild` from an earlier release, uninstall it too (`/plugin uninstall autobuild`);
+it was removed after 0.2.0 and is absent from 0.4.0, the first release without it (a 0.3.0 was prepared but never published).

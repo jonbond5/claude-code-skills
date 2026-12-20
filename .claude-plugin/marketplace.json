@@ -6,24 +6,27 @@
     "url": "https://github.com/jonbond5"
   },
   "metadata": {
-    "description": "Claude Code plugins for autonomous building, session lifecycle, and agent waiting. Every guard ships with a negative test.",
-    "version": "0.2.0"
+    "description": "Claude Code plugins for session lifecycle, agent waiting and test-derived bug tracking. Every guard ships with a negative test.",
+    "version": "0.4.0"
   },
   "plugins": [
     {
-      "name": "autobuild",
-      "source": "./plugins/autobuild",
-      "description": "Build a feature end to end without intermediate approvals: scope into units, build each in an isolated worktree, verify with standing lenses, and terminate on an independent judge's verdict against the original ask. Bundles `design`, which hardens a discussion into a build-ready handoff, and `review`, which grades finished work through independent lenses and returns a checkable verdict."
-    },
-    {
       "name": "session-lifecycle",
+      "version": "0.3.0",
       "source": "./plugins/session-lifecycle",
       "description": "Close a session properly: distill what was learned into durable rules, sweep the Docker assets the session created, and file the thread as finished."
     },
     {
       "name": "agent-waits",
+      "version": "0.3.0",
       "source": "./plugins/agent-waits",
       "description": "Make an agent wait without burning tokens — a bounded sleep across a rate-limit window, or a recurring self-healing wake loop that survives one."
+    },
+    {
+      "name": "bug-ledger",
+      "version": "0.1.0",
+      "source": "./plugins/bug-ledger",
+      "description": "Track bugs with status derived from each bug's own reproducer test, not prose in memory notes. A bug is open exactly while its reproducer fails. Includes a session brief of derived-open bugs and a memory guard that refuses writes asserting bug status."
     }
   ]
 }

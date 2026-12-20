@@ -1,0 +1,30 @@
+Rule: never mark a bug as fixed until its reproducer test passes.
+Bug status lives in the ledger (.ledger/bugs/); query it with `python -m bug_ledger status`.
+Lesson: when a pipeline fails, check the logs before assuming a regression.
+User prefers pytest over unittest for all new projects.
+Rule: validate new inputs at the boundary; a missing value must never silently become a default.
+The staging deploy uses 2 replicas per service and a canary rollout window.
+Always run the full suite in the docker test stage; host runs miss the fixtures.
+How to apply: before fixing an issue, write the failing test first.
+Fixed-width parsing of the schedule file needs latin-1 encoding.
+The open-source license for the repo is MIT.
+Issue tracker is not used; GitHub issues are disabled for this repo.
+Decision: we use closed-fixed as the terminal state name in the ledger.
+When a test is flaky, quarantine it rather than deleting it; that is not a bug fix.
+Prefer small commits; a regression is easier to bisect when each commit does one thing.
+The crash reporter posts to the #ops channel.
+Do not trust a note that says an issue is still open; verify against the ledger.
+Open question: should hardening-class entries gate the release?
+Gotcha: the DB container keeps the volume after docker rm, so the data is still there.
+Reminder: the staging mirror is read-only until the migration window ends.
+Bug reports from the owner arrive as chat messages; turn each into a ledger entry first.
+Regression tests live in tests/regression/ and are named test_<mechanism>_*.py.
+The fix workflow: reproduce, patch, run `fix`, commit the entry together with the code.
+A defect is a wrong behaviour; a latent bug has no failing input yet; hardening is a guard with no bug.
+Never write "still broken" or "fixed in <sha>" into memory; those go stale.
+Load tests need a booked slot before starting; this has been the rule since August.
+Reviewers want summaries short; lead with the answer and end with open items.
+The issue with the worktree flow was that two agents shared one HEAD; use one worktree per agent.
+Test pins: tests/test_pins.py asserts the serializer field order; update it when fields change.
+Debugging tip: reproduce the failure in a unit test before touching production code.
+Known good: the 2025 quarterly data loaded cleanly after the schema migration.

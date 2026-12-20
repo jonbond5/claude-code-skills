@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 821" role="img" aria-labelledby="t d">
+<title id="t">A single agent versus autobuild</title>
+<desc id="d">Two lanes. Top lane, single agent: a request goes into one edit-and-test loop, then done. Bottom lane, autobuild: an optional design stage where critics review the plan (dashed, run by the harness before every re-run build and not run in September); planning, which cuts the work into file-disjoint units; parallel builders, one git worktree each, on Sonnet or Opus; review by six lenses plus one skeptic per acceptance criterion; and judging, with per-unit judges, a drift audit and a final judge holding the original request word for word, all on Opus. An incomplete verdict sends the work back to the builders, up to two remediation rounds, then stuck. Stages drawn as stacked boxes start several subagents.</desc>
+<style>
+:root{--text:#1f2328;--muted:#57606a;--grid:#d0d7de;--gridminor:#e6eaee;--axis:#6e7781;
+--auto:#0b57d0;--single:#b54708;--box:rgba(110,119,129,.12);--parity:#1f2328;--link:#6e7781}
+@media (prefers-color-scheme:dark){:root{--text:#e6edf3;--muted:#a3adb8;--grid:#30363d;--gridminor:#21262d;--axis:#8b949e;
+--auto:#6ea8fe;--single:#f0a35e;--box:rgba(139,148,158,.16);--parity:#e6edf3;--link:#8b949e}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;fill:var(--text)}
+.m{fill:var(--muted)}.b{font-weight:600}.c{text-anchor:middle}.e{text-anchor:end}.l{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.grid{stroke:var(--grid);stroke-width:1}.gm{stroke:var(--gridminor);stroke-width:1}
+.axis{stroke:var(--axis);stroke-width:1.5}
+.par{stroke:var(--parity);stroke-width:1.5;stroke-dasharray:5 3}
+.box{fill:var(--box);stroke:var(--axis);stroke-width:1.5}.dash{stroke-dasharray:5 3}.stk{fill:none;stroke:var(--axis);stroke-width:1.5;stroke-linejoin:round}
+.arr{stroke:var(--axis);stroke-width:1.5;fill:none}.ah{fill:var(--axis)}
+.link{stroke:var(--link);stroke-width:2}.med{stroke:var(--text);stroke-width:2.5}
+.da{fill:var(--auto)}.ds{fill:var(--single)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="b l" x="16" y="20" >Single agent</text>
+<rect class="box" x="16" y="30" width="92" height="44" rx="6"/>
+<text class="c " x="62" y="56" >Request</text>
+<rect class="box" x="134" y="30" width="92" height="44" rx="6"/>
+<text class="c " x="180" y="48" >Edit and test</text>
+<text class="c " x="180" y="64" >loop</text>
+<rect class="box" x="252" y="30" width="92" height="44" rx="6"/>
+<text class="c " x="298" y="56" >Done</text>
+<path class="arr" d="M108,52 H132" marker-end="url(#ah)"/>
+<path class="arr" d="M226,52 H250" marker-end="url(#ah)"/>
+<path class="arr" d="M160,30 C160,16 200,16 200,28" marker-end="url(#ah)"/>
+<text class="b l mono" x="16" y="104" >autobuild</text>
+<path class="stk" d="M292,124 H306 V178 H26 V164"/>
+<path class="stk" d="M292,119 H301 V173 H21 V164"/>
+<rect class="box dash" x="16" y="114" width="280" height="54" rx="6"/>
+<text class="c b" x="156" y="137" >Design (optional)</text>
+<text class="c m" x="156" y="153" >critics review the plan</text>
+<path class="arr" d="M156.0,176 V190" marker-end="url(#ah)"/>
+<rect class="box" x="16" y="192" width="280" height="70" rx="6"/>
+<text class="c b" x="156" y="215" >Plan</text>
+<text class="c m" x="156" y="231" >scout, cut file-disjoint units,</text>
+<text class="c m" x="156" y="247" >check criteria</text>
+<path class="arr" d="M156.0,262 V284" marker-end="url(#ah)"/>
+<path class="stk" d="M292,296 H306 V366 H26 V352"/>
+<path class="stk" d="M292,291 H301 V361 H21 V352"/>
+<rect class="box" x="16" y="286" width="280" height="70" rx="6"/>
+<text class="c b" x="156" y="309" >Build</text>
+<text class="c m" x="156" y="325" >units in parallel, one git</text>
+<text class="c m" x="156" y="341" >worktree each. Sonnet or Opus</text>
+<path class="arr" d="M156.0,364 V378" marker-end="url(#ah)"/>
+<path class="stk" d="M292,390 H306 V460 H26 V446"/>
+<path class="stk" d="M292,385 H301 V455 H21 V446"/>
+<rect class="box" x="16" y="380" width="280" height="70" rx="6"/>
+<text class="c b" x="156" y="403" >Review</text>
+<text class="c m" x="156" y="419" >6 lenses, plus 1 skeptic per</text>
+<text class="c m" x="156" y="435" >criterion. Opus</text>
+<path class="arr" d="M156.0,458 V472" marker-end="url(#ah)"/>
+<rect class="box" x="16" y="474" width="280" height="86" rx="6"/>
+<text class="c b" x="156" y="497" >Judge</text>
+<text class="c m" x="156" y="513" >per-unit judges, drift audit,</text>
+<text class="c m" x="156" y="529" >final judge with the original</text>
+<text class="c m" x="156" y="545" >ask. Opus</text>
+<path class="arr" d="M156.0,560 V582" marker-end="url(#ah)"/>
+<rect class="box" x="16" y="584" width="280" height="40" rx="6"/>
+<text class="c " x="156" y="608" >Done</text>
+<path class="arr" d="M296,517.0 H318 V327.0 H305" marker-end="url(#ah)"/>
+<text class="m" x="16" y="652" >Right-hand arrow: an incomplete verdict sends work</text>
+<text class="m" x="16" y="669" >back to the builders, at most 2 remediation rounds,</text>
+<text class="m" x="16" y="686" >then “stuck”.</text>
+<text class="m" x="16" y="707" >Stacked boxes start several subagents. Dashed: the</text>
+<text class="m" x="16" y="724" >design skill, three critics and then one more per</text>
+<text class="m" x="16" y="741" >revision. The harness ran it before every re-run</text>
+<text class="m" x="16" y="758" >build; no September run used it.</text>
+<text class="m" x="16" y="779" >Review: six lenses, plus one skeptic per acceptance</text>
+<text class="m" x="16" y="796" >criterion.</text>
+</svg>

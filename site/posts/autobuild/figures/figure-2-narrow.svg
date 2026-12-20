@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 822" role="img" aria-labelledby="t d">
+<title id="t">Per-task cost, September SWE-bench, single agent versus autobuild (log scale)</title>
+<desc id="d">Two panels on logarithmic axes, tokens and list-price dollars, one row per run pair. Each row joins the single agent's value to autobuild's, and autobuild is higher in every row. Circles mark autobuild runs where review ran; diamonds mark runs where review was skipped. pytest 6aa6188a41 (no review): tokens 911,886 single agent, 4,488,709 autobuild (4.92 times); list-price dollars 1.016 and 1.581 (1.56 times); django 23ec619534 (reviewed): tokens 1,271,343 single agent, 205,808,283 autobuild (161.88 times); list-price dollars 1.360 and 52.529 (38.64 times); django 70695700fc (reviewed): tokens 557,078 single agent, 22,753,104 autobuild (40.84 times); list-price dollars 0.690 and 13.863 (20.08 times); django 8873e8db88 (campaign, no review): tokens 319,794 single agent, 4,013,466 autobuild (12.55 times); list-price dollars 0.427 and 1.509 (3.54 times); django 8873e8db88 (09-10 pilot, reviewed): tokens 987,638 single agent, 115,012,639 autobuild (116.5 times); list-price dollars 1.019 and 33.352 (32.73 times); django 8873e8db88 (09-18 readiness, reviewed): tokens 381,976 single agent, 14,869,095 autobuild (38.9 times); list-price dollars 0.464 and 8.821 (19.00 times); sympy 4ce41a2657 (no review): tokens 1,173,995 single agent, 4,893,990 autobuild (4.17 times); list-price dollars 1.384 and 1.865 (1.35 times).</desc>
+<style>
+:root{--text:#1f2328;--muted:#57606a;--grid:#d0d7de;--gridminor:#e6eaee;--axis:#6e7781;
+--auto:#0b57d0;--single:#b54708;--box:rgba(110,119,129,.12);--parity:#1f2328;--link:#6e7781}
+@media (prefers-color-scheme:dark){:root{--text:#e6edf3;--muted:#a3adb8;--grid:#30363d;--gridminor:#21262d;--axis:#8b949e;
+--auto:#6ea8fe;--single:#f0a35e;--box:rgba(139,148,158,.16);--parity:#e6edf3;--link:#8b949e}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;fill:var(--text)}
+.m{fill:var(--muted)}.b{font-weight:600}.c{text-anchor:middle}.e{text-anchor:end}.l{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.grid{stroke:var(--grid);stroke-width:1}.gm{stroke:var(--gridminor);stroke-width:1}
+.axis{stroke:var(--axis);stroke-width:1.5}
+.par{stroke:var(--parity);stroke-width:1.5;stroke-dasharray:5 3}
+.box{fill:var(--box);stroke:var(--axis);stroke-width:1.5}.dash{stroke-dasharray:5 3}.stk{fill:none;stroke:var(--axis);stroke-width:1.5;stroke-linejoin:round}
+.arr{stroke:var(--axis);stroke-width:1.5;fill:none}.ah{fill:var(--axis)}
+.link{stroke:var(--link);stroke-width:2}.med{stroke:var(--text);stroke-width:2.5}
+.da{fill:var(--auto)}.ds{fill:var(--single)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<circle class="ds" cx="22" cy="16" r="5"/>
+<text x="32" y="20" >single agent</text>
+<circle class="da" cx="132" cy="16" r="5"/>
+<text x="142" y="20" >autobuild, review ran</text>
+<path class="da" d="M22,32 l6,6 l-6,6 l-6,-6z"/>
+<text x="32" y="43" >autobuild, review skipped</text>
+<text class="b l" x="16" y="70" >Tokens (input, output and cache)</text>
+<line class="gm" x1="36.2" y1="84" x2="36.2" y2="406"/>
+<line class="grid" x1="84.2" y1="84" x2="84.2" y2="406"/>
+<text class="c m" x="84.2" y="422" >1M</text>
+<line class="gm" x1="128.0" y1="84" x2="128.0" y2="406"/>
+<line class="grid" x1="176.0" y1="84" x2="176.0" y2="406"/>
+<text class="c m" x="176" y="422" >10M</text>
+<line class="gm" x1="219.8" y1="84" x2="219.8" y2="406"/>
+<line class="grid" x1="267.8" y1="84" x2="267.8" y2="406"/>
+<text class="c m" x="267.8" y="422" >100M</text>
+<line class="gm" x1="311.6" y1="84" x2="311.6" y2="406"/>
+<line class="axis" x1="20" y1="406" x2="332" y2="406"/>
+<text class="m" x="16" y="98" >pytest 6aa6, no review</text>
+<text class="e b" x="344" y="98" >4.92×</text>
+<line class="link" x1="80.5" y1="115" x2="144.1" y2="115"/>
+<circle class="ds" cx="80.5" cy="115" r="5"/>
+<path class="da" d="M144.1,108 l7,7 l-7,7 l-7,-7z"/>
+<text class="m" x="16" y="144" >django 23ec, reviewed</text>
+<text class="e b" x="344" y="144" >162×</text>
+<line class="link" x1="93.8" y1="161" x2="296.6" y2="161"/>
+<circle class="ds" cx="93.8" cy="161" r="5"/>
+<circle class="da" cx="296.6" cy="161" r="5"/>
+<text class="m" x="16" y="190" >django 7069, reviewed</text>
+<text class="e b" x="344" y="190" >40.8×</text>
+<line class="link" x1="60.8" y1="207" x2="208.8" y2="207"/>
+<circle class="ds" cx="60.8" cy="207" r="5"/>
+<circle class="da" cx="208.8" cy="207" r="5"/>
+<text class="m" x="16" y="236" >django 8873, campaign, no review</text>
+<text class="e b" x="344" y="236" >12.6×</text>
+<line class="link" x1="38.7" y1="253" x2="139.6" y2="253"/>
+<circle class="ds" cx="38.7" cy="253" r="5"/>
+<path class="da" d="M139.6,246 l7,7 l-7,7 l-7,-7z"/>
+<text class="m" x="16" y="282" >django 8873, 09-10 pilot, reviewed</text>
+<text class="e b" x="344" y="282" >117×</text>
+<line class="link" x1="83.7" y1="299" x2="273.4" y2="299"/>
+<circle class="ds" cx="83.7" cy="299" r="5"/>
+<circle class="da" cx="273.4" cy="299" r="5"/>
+<text class="m" x="16" y="328" >django 8873, 09-18 readiness, reviewed</text>
+<text class="e b" x="344" y="328" >38.9×</text>
+<line class="link" x1="45.8" y1="345" x2="191.8" y2="345"/>
+<circle class="ds" cx="45.8" cy="345" r="5"/>
+<circle class="da" cx="191.8" cy="345" r="5"/>
+<text class="m" x="16" y="374" >sympy 4ce4, no review</text>
+<text class="e b" x="344" y="374" >4.17×</text>
+<line class="link" x1="90.6" y1="391" x2="147.5" y2="391"/>
+<circle class="ds" cx="90.6" cy="391" r="5"/>
+<path class="da" d="M147.5,384 l7,7 l-7,7 l-7,-7z"/>
+<text class="b l" x="16" y="456" >List-price dollars</text>
+<line class="gm" x1="20.0" y1="470" x2="20.0" y2="792"/>
+<line class="grid" x1="84.7" y1="470" x2="84.7" y2="792"/>
+<text class="c m" x="84.7" y="808" >$1</text>
+<line class="gm" x1="143.7" y1="470" x2="143.7" y2="792"/>
+<line class="grid" x1="208.3" y1="470" x2="208.3" y2="792"/>
+<text class="c m" x="208.3" y="808" >$10</text>
+<line class="gm" x1="267.3" y1="470" x2="267.3" y2="792"/>
+<line class="grid" x1="332.0" y1="470" x2="332.0" y2="792"/>
+<text class="c m" x="332" y="808" >$100</text>
+<line class="axis" x1="20" y1="792" x2="332" y2="792"/>
+<text class="m" x="16" y="484" >pytest 6aa6, no review</text>
+<text class="e b" x="344" y="484" >1.56×</text>
+<line class="link" x1="85.5" y1="501" x2="109.3" y2="501"/>
+<circle class="ds" cx="85.5" cy="501" r="5"/>
+<path class="da" d="M109.3,494 l7,7 l-7,7 l-7,-7z"/>
+<text class="m" x="16" y="530" >django 23ec, reviewed</text>
+<text class="e b" x="344" y="530" >38.6×</text>
+<line class="link" x1="101.2" y1="547" x2="297.4" y2="547"/>
+<circle class="ds" cx="101.2" cy="547" r="5"/>
+<circle class="da" cx="297.4" cy="547" r="5"/>
+<text class="m" x="16" y="576" >django 7069, reviewed</text>
+<text class="e b" x="344" y="576" >20.1×</text>
+<line class="link" x1="64.7" y1="593" x2="225.9" y2="593"/>
+<circle class="ds" cx="64.7" cy="593" r="5"/>
+<circle class="da" cx="225.9" cy="593" r="5"/>
+<text class="m" x="16" y="622" >django 8873, campaign, no review</text>
+<text class="e b" x="344" y="622" >3.54×</text>
+<line class="link" x1="39.0" y1="639" x2="106.8" y2="639"/>
+<circle class="ds" cx="39.0" cy="639" r="5"/>
+<path class="da" d="M106.8,632 l7,7 l-7,7 l-7,-7z"/>
+<text class="m" x="16" y="668" >django 8873, 09-10 pilot, reviewed</text>
+<text class="e b" x="344" y="668" >32.7×</text>
+<line class="link" x1="85.7" y1="685" x2="273.0" y2="685"/>
+<circle class="ds" cx="85.7" cy="685" r="5"/>
+<circle class="da" cx="273.0" cy="685" r="5"/>
+<text class="m" x="16" y="714" >django 8873, 09-18 readiness, reviewed</text>
+<text class="e b" x="344" y="714" >19.0×</text>
+<line class="link" x1="43.4" y1="731" x2="201.6" y2="731"/>
+<circle class="ds" cx="43.4" cy="731" r="5"/>
+<circle class="da" cx="201.6" cy="731" r="5"/>
+<text class="m" x="16" y="760" >sympy 4ce4, no review</text>
+<text class="e b" x="344" y="760" >1.35×</text>
+<line class="link" x1="102.1" y1="777" x2="118.1" y2="777"/>
+<circle class="ds" cx="102.1" cy="777" r="5"/>
+<path class="da" d="M118.1,770 l7,7 l-7,7 l-7,-7z"/>
+</svg>

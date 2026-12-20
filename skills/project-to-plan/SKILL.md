@@ -1,6 +1,6 @@
 ---
 name: project-to-plan
-description: Take a whole-project idea or major refactor and drive it to a hardened implementation plan. Stage A hardens your REQUIREMENTS interactively — reviewer agents challenge the idea and its assumptions, you refine, up to 3 rounds. Stage B turns the hardened requirements into a plan via a non-interactive architect-reviewer loop. Use for a fresh repo, a new system/service, or a major refactor. For a single feature, use the autobuild plugin's design skill; to attack a plan you already hold, use /harden-plan.
+description: Take a whole-project idea or major refactor and drive it to a hardened implementation plan. Stage A hardens your REQUIREMENTS interactively — reviewer agents challenge the idea and its assumptions, you refine, up to 3 rounds. Stage B turns the hardened requirements into a plan via a non-interactive architect-reviewer loop. Use for a fresh repo, a new system/service, or a major refactor. For a single feature, orchestrate directly with the Agent and Workflow tools (the autobuild plugin's design skill was retired 2026-11-16 and is not available); to attack a plan you already hold, use /harden-plan.
 argument-hint: [project-idea-or-brief-path]
 disable-model-invocation: true
 ---
@@ -27,8 +27,7 @@ Install `skills/_shared/` next to this skill's folder and read the prompt files 
 means: read the file and paste its full contents at the top of the subagent's prompt, then append the
 task-specific input below it.
 
-Optionally, install the [autobuild plugin](../../plugins/autobuild/): its
-`workflows/review-loop.mjs` runs Stage B's loop deterministically. Without it, run the loop by hand
+The autobuild plugin's `workflows/review-loop.mjs` once ran Stage B's loop deterministically; (autobuild was retired 2026-11-16 and is not available). Run the loop by hand
 (described in Stage B).
 
 Downstream: the plan this skill writes is what `/implement-plan` (`skills/implement-plan/`) builds
@@ -97,7 +96,9 @@ some, and they are where the expensive surprises live.
 
 ### With the autobuild plugin installed
 
-Invoke its loop script (in this repo: `plugins/autobuild/workflows/review-loop.mjs`) by path:
+**Autobuild was retired 2026-11-16 and is not available. This subsection is historical; do not follow it.**
+
+Invoke its loop script (retired 2026-11-16; no longer shipped) by path:
 
 ```
 Workflow({

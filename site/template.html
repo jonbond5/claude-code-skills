@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE_TEXT}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="{{TITLE_TEXT}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:type" content="{{OGTYPE}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #57606a;
+  --rule: #d0d7de;
+  --surface: #f3f5f7;
+  --accent: #0b57d0;
+  --slot-bg: #fde7e4;
+  --slot-fg: #8a1f12;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --fg: #e6edf3; --muted: #a3adb8; --rule: #30363d; --surface: #161b22;
+    --accent: #6ea8ff; --slot-bg: #3a1a16; --slot-fg: #ffb4a8;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 17px/1.65 var(--font-body);
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  overflow-wrap: break-word;
+}
+.col { max-width: 68ch; margin: 0 auto; }
+.site-head { max-width: 68ch; margin: 0 auto; padding: 28px 0 0; }
+.site-head h1 { font: 600 2.1rem/1.2 var(--font-display); letter-spacing: -0.01em; margin: 0 0 12px; text-wrap: balance; }
+.site-head .date { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+.site-head .standfirst { margin: 0; font-size: 1.08rem; line-height: 1.6; color: var(--fg); }
+.site-head .standfirst em { font-style: normal; }
+.site-head .rule { border: 0; border-top: 1px solid var(--rule); margin: 28px 0 0; }
+article { max-width: 68ch; margin: 0 auto; padding-bottom: 56px; }
+h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.25; }
+h2 { font-size: 1.5rem; font-weight: 600; margin: 52px 0 10px; }
+h3 { font-size: 1.15rem; font-weight: 600; margin: 34px 0 6px; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-underline-offset: 2px; }
+code { font: 500 0.88em var(--font-mono); background: var(--surface); padding: 0.08em 0.32em; border-radius: 4px; overflow-wrap: anywhere; }
+em { font-style: italic; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+ol, ul { padding-left: 1.3em; }
+li { margin-bottom: 0.35em; }
+strong { font-weight: 600; }
+
+/* figures and tables may be wider than the text column */
+.wide { width: min(860px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+.tablewrap { overflow-x: auto; margin: 0 0 1.4em; border: 1px solid var(--rule); border-radius: 6px; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); min-width: 6.5rem; }
+th { background: var(--surface); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+figure { margin: 1.8em 0 1.4em; }
+figure img { display: block; width: 100%; height: auto; }
+figure.chart img.narrow-only { max-width: 460px; margin: 0 auto; }
+figcaption { font-size: 0.9rem; line-height: 1.5; color: var(--muted); margin-top: 10px; max-width: 68ch; margin-left: auto; margin-right: auto; }
+figcaption strong { color: var(--fg); }
+figcaption > strong:first-child { display: block; margin-bottom: 3px; }
+figure.caption { margin: 2em 0 1em; }
+mark.slot { background: var(--slot-bg); color: var(--slot-fg); padding: 0 0.25em; border-radius: 3px; font-size: 0.9em; font-style: normal; font-weight: 600; }
+.footnote { font-size: 0.88rem; color: var(--muted); }
+.footnote hr { display: none; }
+.footnote ol { padding-left: 1.2em; }
+sup a { text-decoration: none; padding: 0 1px; }
+.site-foot { border-top: 1px solid var(--rule); max-width: 68ch; margin: 0 auto; padding: 22px 0 48px; color: var(--muted); }
+.site-foot p { margin: 0 0 0.4em; font-size: 0.88rem; }
+.backnav { max-width: 68ch; margin: 0 auto; padding: 18px 0 0; }
+.backnav a { text-decoration: none; font-size: 0.9rem; }
+.backnav a:hover { text-decoration: underline; }
+.posts { list-style: none; padding: 0; margin: 0; }
+.posts li { margin: 0; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+.posts li:first-child { padding-top: 34px; }
+.posts li:last-child { border-bottom: 0; }
+.posts h2 { font-size: 1.3rem; margin: 0 0 4px; }
+.posts h2 a { color: var(--fg); text-decoration: none; }
+.posts h2 a:hover { color: var(--accent); text-decoration: underline; }
+.posts .date { margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+.posts .standfirst { margin: 0; color: var(--fg); }
+.posts .standfirst em { font-style: normal; }
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .site-head h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; margin-top: 40px; }
+}
+</style>
+</head>
+<body>
+{{BACKLINK}}<header class="site-head">
+<h1>{{TITLE}}</h1>
+{{HEADMETA}}
+<hr class="rule">
+</header>
+<article>
+{{BODY}}
+</article>
+<footer class="site-foot">
+{{FOOTER}}<p>Static page. No scripts, no tracking.</p>
+</footer>
+</body>
+</html>

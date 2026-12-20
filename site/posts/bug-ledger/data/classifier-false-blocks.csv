@@ -1,0 +1,5 @@
+measurement,path,build,harmless_lines_wrongly_blocked,of,range95_low_pct,range95_high_pct,range95_source,numbers_ids
+same 80 harmless lines,new note,round 13,0,80,0,4.6,record (N6.23),N6.25;N6.23
+same 80 harmless lines,edit,round 13,1,80,,,"computed by charts.py: Wilson, z=1.96, from the counts",N6.25
+same 80 harmless lines,new note,release,5,80,3,14,record (N6.25),N6.25
+same 80 harmless lines,edit,release,4,80,,,"computed by charts.py: Wilson, z=1.96, from the counts",N6.25

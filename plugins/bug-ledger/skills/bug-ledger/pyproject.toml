@@ -1,0 +1,14 @@
+[project]
+name = "bug-ledger"
+version = "0.1.0"
+description = "Test-derived bug ledger for projects where agents write all the code"
+requires-python = ">=3.11"
+
+[project.scripts]
+bug-ledger = "bug_ledger.cli:main"
+
+[tool.setuptools]
+packages = ["bug_ledger"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 800 275" role="img" aria-labelledby="t d">
+<title id="t">Timeline of the work, May to November 2026</title>
+<desc id="d">A horizontal axis from May 1 to November 30, 2026, drawn to scale. May 29: first planning-and-review skills. July 31 to September 8: autobuild built, 5.5 weeks, v0.2.0 on September 8. September 8 to 19: September experiments on Opus 5. November 3: Opus 5.5 re-run planned. November 4: FeatureBench rehearsal and pilot. November 13 to 15: reckon rehearsals and quarry pilot on Opus 5.5. November 17 to 19: six pre-registered pairs. May through September falls in the Opus 4.7 to Opus 5 era; November is the Opus 5.5 era.</desc>
+<style>
+:root{--text:#1f2328;--muted:#57606a;--accent:#0b57d0;--point:#57606a;--axis:#6e7781;--band:rgba(110,119,129,.16);--lead:#8c959f}
+@media (prefers-color-scheme:dark){:root{--text:#e6edf3;--muted:#a3adb8;--accent:#6ea8fe;--point:#b4bdc7;--axis:#8b949e;--band:rgba(139,148,158,.22);--lead:#6e7781}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;fill:var(--text)}
+.m{fill:var(--muted)}.c{text-anchor:middle}.e{text-anchor:end}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.ax{stroke:var(--axis);stroke-width:2}.tick{stroke:var(--axis);stroke-width:1}
+.ld{stroke:var(--lead);stroke-width:1}
+.span{fill:var(--accent)}.pt{fill:var(--point)}.band{fill:var(--band)}
+</style>
+<line class="ax" x1="40" y1="120" x2="760" y2="120"/>
+<line class="tick" x1="40.0" y1="120" x2="40.0" y2="127"/>
+<line class="tick" x1="144.3" y1="120" x2="144.3" y2="127"/>
+<line class="tick" x1="245.2" y1="120" x2="245.2" y2="127"/>
+<line class="tick" x1="349.5" y1="120" x2="349.5" y2="127"/>
+<line class="tick" x1="453.8" y1="120" x2="453.8" y2="127"/>
+<line class="tick" x1="554.8" y1="120" x2="554.8" y2="127"/>
+<line class="tick" x1="659.1" y1="120" x2="659.1" y2="127"/>
+<line class="tick" x1="760.0" y1="120" x2="760.0" y2="127"/>
+<text class="c m" x="92.2" y="142">May</text>
+<text class="c m" x="194.8" y="142">Jun</text>
+<text class="c m" x="297.4" y="142">Jul</text>
+<text class="c m" x="401.6" y="142">Aug</text>
+<text class="c m" x="504.3" y="142">Sep</text>
+<text class="c m" x="607.0" y="142">Oct</text>
+<text class="c m" x="709.5" y="142">Nov</text>
+<rect class="span" x="346.2" y="114" width="131.2" height="12" rx="2"/>
+<rect class="span" x="479.4" y="114" width="35.0" height="12" rx="2"/>
+<rect class="span" x="699.4" y="114" width="6.8" height="12" rx="2"/>
+<rect class="span" x="713.0" y="114" width="6.8" height="12" rx="2"/>
+<circle class="pt" cx="134.2" cy="120" r="5"/>
+<circle class="pt" cx="665.8" cy="120" r="5"/>
+<circle class="pt" cx="669.2" cy="120" r="5"/>
+<line class="ld" x1="134.2" y1="96" x2="134.2" y2="114"/>
+<text class="m" x="40" y="76">May 29</text><text x="40" y="92">First planning-and-review skills</text>
+<line class="ld" x1="346.2" y1="98" x2="346.2" y2="114"/>
+<text class="m" x="346.2" y="60">Jul 31 – Sep 8</text><text x="346.2" y="76"><tspan class="mono">autobuild</tspan> built</text><text x="346.2" y="92">5½ weeks · v0.2.0 on Sept 8</text>
+<line class="ld" x1="702.8" y1="98" x2="702.8" y2="114"/>
+<text class="e m" x="698" y="60">Nov 13–15</text><text class="e" x="698" y="76">reckon rehearsals +</text><text class="e" x="698" y="92">quarry pilot (Opus 5.5)</text>
+<line class="ld" x1="716.4" y1="50" x2="716.4" y2="114"/>
+<text class="e m" x="760" y="12">Nov 17–19</text><text class="e" x="760" y="28">Six pre-registered</text><text class="e" x="760" y="44">pairs</text>
+<line class="ld" x1="480.7" y1="127" x2="480.7" y2="163"/>
+<text class="e m" x="514" y="178">Sep 8–19</text><text class="e" x="514" y="194">September experiments (Opus 5)</text>
+<line class="ld" x1="665.8" y1="127" x2="665.8" y2="163"/>
+<text class="e m" x="661" y="178">Nov 3</text><text class="e" x="661" y="194">Opus 5.5 re-run</text><text class="e" x="661" y="210">planned</text>
+<line class="ld" x1="669.2" y1="127" x2="669.2" y2="163"/>
+<text class="m" x="676" y="178">Nov 4</text><text x="676" y="194">FeatureBench</text><text x="676" y="210">rehearsal + pilot</text>
+<rect class="band" x="40" y="228" width="514.8" height="24" rx="4"/><text class="c" x="297.4" y="244">Opus 4.7 → 4.8 → 5</text>
+<rect class="band" x="659.1" y="228" width="100.9" height="24" rx="4"/><text class="c" x="709.5" y="244">Opus 5.5</text>
+</svg>

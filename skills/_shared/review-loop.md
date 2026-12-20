@@ -1,17 +1,17 @@
 # The architect ↔ reviewer loop (shared engine)
 
 The single definition of the adversarial design loop. `harden-plan` and `project-to-plan` Stage B
-run it; the autobuild plugin's `design` skill drives a mechanized twin. Not a skill — a reference
+run it. (A mechanized twin — autobuild's `design` skill and its workflow scripts — was retired
+2026-11-16 and is not available.) Not a skill — a reference
 document those skills read.
 
-**The mechanics live in code where they can:** `plugins/autobuild/workflows/review-loop.mjs`. Round
-counting, the convergence predicate, dedup, the refutation cap, and the ceiling are JavaScript there,
-not prose an orchestrator interprets. **When the autobuild plugin is installed, prefer the script.**
-Without it, run the loop by hand with general-purpose subagents — the prompts live beside this file
+**This document is the procedure.** The mechanized script (`review-loop.mjs`) was retired 2026-11-16
+with autobuild and is not available, so round counting, the convergence predicate, dedup, the
+refutation cap, and the ceiling are held by you, not by code. Run the loop by hand with general-purpose subagents — the prompts live beside this file
 (`architect-agent.md`, `researcher-agent.md`) — holding yourself to the contract below. Edit loop
-mechanics in the script; edit this document to explain them.
+mechanics here.
 
-> **Why the mechanics moved into code.** As prose, the loop depended on an orchestrator faithfully
+> **History — why the mechanics once moved into code (that code was retired 2026-11-16).** As prose, the loop depended on an orchestrator faithfully
 > executing 111 lines of round-counting and guard-flag logic across many turns while also holding a
 > conversation. One planning run finalized a plan carrying **eleven live blockers** because
 > `N == MAX_ROUNDS` — five of which meant a core component could not be built at all (observed on one
@@ -68,7 +68,7 @@ that checks whether the evidence exists, whether the failure reproduces, and whe
 already handled it. Refuters default to `refuted=true` when they cannot substantiate.
 
 **Refutation is unconditional HERE and conditional in
-`plugins/autobuild/workflows/implement-verify.mjs` — deliberately.** A finding in this loop is a
+the retired `implement-verify` workflow (autobuild, retired 2026-11-16 and not available) — deliberately.** A finding in this loop is a
 claim about a *design document*, which cannot be executed; nothing settles it but a second reader, so
 every blocking finding earns a skeptic. A criterion in `implement-verify` can be settled by *running
 the thing*, so that workflow refutes only a PASS whose evidence is a citation or a config assertion —

@@ -3,6 +3,60 @@
 Versions follow the marketplace manifest. Each release records the private source commit it was
 built from, so any published file can be traced back to the revision that produced it.
 
+## 0.4.0 — 2026-12-20
+
+The marketplace gains a third plugin, and `autobuild` is gone: 0.4.0 is the first release without it
+(0.2.0 was the last that shipped it). A 0.3.0 release was prepared but never published, so the changes
+listed under 0.3.0 below ship here for the first time. `session-lifecycle` and `agent-waits` have no
+other change in this release; their plugin manifests declare version 0.3.0.
+
+### Added
+- **bug-ledger 0.1.0** — a new, self-contained plugin. Bug status is derived from each bug's own
+  reproducer test instead of prose in notes: an entry is open exactly while its reproducer fails, and
+  the CLI (not the agent) runs the test.
+  - `python -m bug_ledger` with commands to record a bug (`new`, `reproduce`), fix it (`patch`,
+    `fix`), close it (`close`), correct the record (`rerecord`, `reopen`), retire it (`tombstone`,
+    `restore`, `reattest`, `retirements`) and inspect it (`status`, `check`, `history`).
+  - A consistency check, installed into your repo as one self-contained pytest file, that goes red on
+    a stale open bug, a regression, a changed or deleted reproducer, an edited entry or rewritten
+    history.
+    Installing runs `python -m bug_ledger install REPO` (the check carries version `r14-2`); to upgrade
+    a repo that already has an earlier install, run `install --force`, otherwise `check` refuses the
+    older copy.
+  - A SessionStart brief of derived-open bugs, time-budgeted and labelling every entry it did not
+    just re-run.
+  - A memory guard (PreToolUse on writes and shell commands, PostToolUse on shell commands) that
+    refuses memory writes asserting bug status, using patterns and an optional small-model classifier.
+  - The skill's own pytest suite ships and runs as the plugin's conformance gate.
+  - Known limits are documented in `plugins/bug-ledger/skills/bug-ledger/docs/KNOWN-LIMITATIONS.md`.
+    Measured figures there come from test corpora and are not guarantees.
+
+- **The project blog's source** now ships in this repository under `site/` (posts, the static-site
+  builder and its deploy script); the published site is built from it. Two posts: the `autobuild`
+  write-up and a new write-up of building and testing `bug-ledger`.
+
+### Changed
+- The release pipeline's version-coherence gate now lets a plugin carry its own version: a marketplace
+  entry that sets `version` must match that plugin's manifest, and an entry without one must match the
+  marketplace version, as before.
+
+## 0.3.0 — 2026-11-16 (unreleased: never published or tagged; its changes first shipped in 0.4.0)
+
+### Removed
+- **autobuild** — retired by its maintainer. The plugin is no longer exported, maintained or
+  recommended. Its last published version is `v0.2.0`, which stays in this repository's git history.
+
+### Added
+- **`plugins/agent-waits/tests/test_sleep_gate.sh`** and
+  **`plugins/session-lifecycle/tests/test_close_session.py`** — conformance suites for the shell and
+  Python scripts those plugins ship, each case driven in both directions. The generalised gate below
+  requires them.
+
+### Changed
+- The release pipeline's conformance gate now applies to every plugin in the staged tree rather than
+  to autobuild alone: a plugin that ships executable code must ship a passing suite, and a build with
+  no plugins at all fails.
+
 ## 0.2.0 — 2026-09-08
 
 The first release built entirely by the export pipeline rather than finished by hand in this

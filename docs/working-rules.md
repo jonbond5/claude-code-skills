@@ -229,7 +229,7 @@ Exceptions: one-line tweaks the user asks to commit immediately; work already on
 **Decide deliberately whether merging to a shared integration branch is something you
 want an agent doing for you, and write that decision down.** Where it is, gate it. Merge after:
 state what lands (branch, commit count, **file overlap vs the target** — empty overlap means no
-conflicts), confirm the target checkout is clean (**another session may be mid-work**), get a yes.
+conflicts), confirm the target checkout is clean (**another session may be mid-work**), get a yes — **unless the project's own rules make develop merges autonomous, in which case they win and no yes is asked**.
 **Bar `main`, bar force-push, and bar merging without that confirmation.**
 
 **Method, proven end-to-end repeatedly:** edits in the worktree → commit → push →

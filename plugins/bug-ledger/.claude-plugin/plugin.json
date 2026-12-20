@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "bug-ledger",
+  "version": "0.1.0",
+  "description": "Track bugs in a project whose code is written by agents, with status derived from each bug's own reproducer test instead of prose in memory notes. A bug is open exactly while its reproducer fails. A SessionStart brief lists the derived-open bugs, and a memory guard refuses writes that assert bug status.",
+  "author": {
+    "name": "jonbond5",
+    "url": "https://github.com/jonbond5"
+  },
+  "homepage": "https://github.com/jonbond5/claude-code-skills",
+  "repository": "https://github.com/jonbond5/claude-code-skills",
+  "license": "MIT",
+  "keywords": ["bugs", "testing", "pytest", "memory", "hooks", "agents"]
+}

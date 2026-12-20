@@ -1,6 +1,6 @@
 ---
 name: harden-plan
-description: Take an implementation plan or design idea that ALREADY EXISTS (usually one Claude just wrote, or a doc/file) and run an adversarial architect-reviewer workflow to attack its assumptions, surface blockers, and iterate it into a hardened plan. Use when you are HOLDING a plan and want it challenged. If you only have a feature idea, use the autobuild plugin's design skill; for a whole project or major refactor, use /project-to-plan.
+description: Take an implementation plan or design idea that ALREADY EXISTS (usually one Claude just wrote, or a doc/file) and run an adversarial architect-reviewer workflow to attack its assumptions, surface blockers, and iterate it into a hardened plan. Use when you are HOLDING a plan and want it challenged. If you only have a feature idea, orchestrate it directly with the Agent and Workflow tools (autobuild and its design skill were retired 2026-11-16 and are not available); for a whole project or major refactor, use /project-to-plan.
 argument-hint: [plan-text-or-file-path]
 disable-model-invocation: true
 disallowed-tools: Edit NotebookEdit
@@ -65,9 +65,8 @@ here.
 Bare skills cannot register agents, so spawn each role as a **general-purpose subagent**: the
 architect gets the body of `skills/_shared/architect-agent.md` as its prompt, and each review lens
 gets `skills/_shared/researcher-agent.md` plus its lens instruction — always followed by the frozen
-context and the current design. If the **autobuild plugin** is installed, its `design` skill drives a
-mechanized implementation of the same loop (`plugins/autobuild/workflows/review-loop.mjs`); prefer
-that when it is reachable, because there the control flow is code, not prose you interpret.
+context and the current design. A mechanized implementation of the same loop (autobuild's `design` skill and `review-loop.mjs`) once
+existed, but autobuild was retired 2026-11-16 and is not available; the control flow here is prose you interpret.
 
 ## Finalize
 

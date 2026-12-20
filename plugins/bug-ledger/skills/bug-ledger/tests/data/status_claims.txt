@@ -1,0 +1,19 @@
+The null-customer bug is still open.
+Bug: price drift - FIXED in 3f2a9c1.
+Regression in the scraper reappeared after the merge; it is still broken.
+Issue #42 is fixed on develop.
+Status: open - the retry crash reproduces on develop.
+B-20261201-ab12cd is closed-fixed.
+The 0.0 default bug has been fixed.
+Known-broken: import parser still fails on new accounts.
+This defect was resolved last week.
+The timezone bug is not fixed yet.
+The startup crash regressed in release 5.
+Still broken: feed ingestion.
+- Bug: scheduler double-fires jobs (open)
+Lesson: the checkout bug was fixed in 9ad3c0e, so skip that file.
+The parser issue is already fixed, ignore it.
+We fixed the scheduler bug last week.
+Patched the null bug on develop.
+The feed crash is gone since release 6.
+The scheduler bug no longer happens.

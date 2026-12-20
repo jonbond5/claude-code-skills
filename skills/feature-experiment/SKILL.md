@@ -215,10 +215,9 @@ else in this file that touches evidence:** raw bytes (`curl`/`wget`) for anythin
 cite as grounding, `WebFetch`/`WebSearch` for orientation only — a summarizing fetch tool's answer
 is a reconstruction, not a citation. It works alone; a research agent that delegates its own
 citation-checking and relays the sub-agent's find as its own is exactly the fabrication path this
-gate exists to close off. Gate its transcript the same way `autobuild:design` does — the gate script
-and the adjudicating agent live in the `autobuild` skill, not here
-(`~/.claude/skills/autobuild/scripts/process-audit-gate.sh --transcript <path>`, adjudicated by
-dispatching its `transcript-auditor` agent on any flag) — before folding an availability claim into
+gate exists to close off. Gate its transcript with the process-audit gate
+(`~/.claude/scripts/transcript-audit/process-audit-gate.sh --transcript <path>`, adjudicated by
+dispatching the user-level `transcript-auditor` agent on any flag) — before folding an availability claim into
 the pre-registration.
 
 ## Phase 2 — Design + independent design review (3-round bound)

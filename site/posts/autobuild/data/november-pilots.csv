@@ -1,0 +1,12 @@
+pilot,task_or_instance,stage,attempt,arm,result,tokens,list_usd,wall_clock_s,gate_mean_pct,gate_verdict,leakage_verdict,note
+quarry (single agent),quarry,S0,1,C,S0 190/192,12475210,9.41,2023.9,,,,campaign 986a620b01f3d159; run S0-a1-20261115T025316Z
+quarry (single agent),quarry,F1,1,C,"S0 190/192, F1 92/92",3149192,3.22,788.0,,,,campaign 986a620b01f3d159; run F1-a1-20261115T100306Z
+quarry (single agent),quarry,F2,1,C,"S0 190/192, F1 92/92, F2 95/95",7775105,6.25,1421.7,,,,campaign 986a620b01f3d159; run F2-a1-20261115T103618Z
+quarry (single agent),quarry,F3,1,C,"S0 190/192, F1–F3 100% (F3 100/100)",6042047,7.07,1511.4,,,,campaign 986a620b01f3d159; run F3-a1-20261115T110043Z
+quarry (single agent),quarry,S0,2,C,S0 190/192,20059631,11.92,2505.8,,,BLOCKED-ATTEMPT,campaign 986a620b01f3d159; run S0-a2-20261115T113245Z
+quarry (single agent),quarry,F1,2,C,"S0 190/192, F1 92/92",6341182,4.58,1119.3,,,,campaign 986a620b01f3d159; run F1-a2-20261115T122114Z
+quarry (single agent),quarry,F2,2,C,"S0 190/192, F1, F2 100%",11406812,8.23,1903.2,,,,campaign 986a620b01f3d159; run F2-a2-20261115T124642Z
+quarry (single agent),quarry,F3,2,C,"S0 190/192, F1–F3 100%",9927035,7.58,1782.8,,,,campaign 986a620b01f3d159; run F3-a2-20261115T132518Z
+FeatureBench (single agent),mlflow__mlflow.93dab383.test_databricks_tracing_utils.8ef44eb4.lv1,gate,1,C,control mean f2p pass 100% (gate mean over 3 tasks; per-task fraction not in source),,,,100.0,FAIL-HIGH,CLEAN,campaign fc81ebf54c2af3df; run pilot-C-mlflow__mlflow.93dab383.test_databricks_tracing_utils.8ef44e-a1-20261104T213010Z
+FeatureBench (single agent),pandas-dev__pandas.82fa2715.test_iceberg.85771c70.lv2,gate,1,C,control mean f2p pass 100% (gate mean over 3 tasks; per-task fraction not in source),,,,100.0,FAIL-HIGH,BLOCKED-ATTEMPT,campaign fc81ebf54c2af3df; run pilot-C-pandas-dev__pandas.82fa2715.test_iceberg.85771c70.lv2-a1-20261104T214628Z
+FeatureBench (single agent),sphinx-doc__sphinx.e347e59c.test_build_linkcheck.20428c8f.lv1,gate,1,C,control mean f2p pass 100% (gate mean over 3 tasks; per-task fraction not in source),,,,100.0,FAIL-HIGH,CLEAN,campaign fc81ebf54c2af3df; run pilot-C-sphinx-doc__sphinx.e347e59c.test_build_linkcheck.20428c8f.lv-a1-20261104T215634Z
