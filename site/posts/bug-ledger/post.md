@@ -1,8 +1,8 @@
-# Thirteen reviews rejected my bug ledger, and I shipped it anyway
+# Introducing the bug ledger: bug status from tests, not from agents' notes
 
 *December 20, 2026*
 
-*A Claude Code plugin that derives a bug's status from its own reproducer test instead of from prose in memory notes. Thirteen independent reviews each rejected it. I shipped it with its limits written down, and I have not yet measured whether it reduces harm.*
+*A Claude Code plugin that derives a bug's status from its own reproducer test instead of from prose in memory notes. In a project where agents write both the code and the notes, a note that says a bug is open or fixed can go stale while later sessions keep believing it. This post covers what the ledger does, why it exists, how it was tested, and what is still unmeasured: I have not yet measured whether it reduces harm.*
 
 **Disclosure:** These findings are AI-assisted and human-reviewed. Claude, working in Claude Code, wrote the ledger's code, ran the measurements and the reviews, and drafted this post from the project's written record. I directed the work, made the shipping decision and edited and approved the text. Every figure below comes from that record. Codes such as N1.1 point to entries in the project's private findings record; readers cannot open it, and the codes let the figures be traced. The orchestrating session (the main Claude session that dispatched the builder and reviewer agents) measured or checked most build-stage figures itself rather than by an independent review, and that part of the findings record has had no separate accuracy review. I say "measured" only where the record does.
 

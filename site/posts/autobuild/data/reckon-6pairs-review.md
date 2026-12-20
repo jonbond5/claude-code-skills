@@ -147,7 +147,7 @@ Pair 1's dispatch at row 25687 is an `autobuild:done-judge` Agent call; its `bac
 
 ### NOTE 8: pre-registration timing.
 
-- Commit 54911b6 has commit time 2026-11-17T21:53:02-05:00, which is 02:53:02Z.
+- Commit 54911b6 has commit time 2026-11-18T02:53:02Z (UTC).
 - The ledger `campaign_start` is 02:53:40.36Z and the first launch is 02:53:41.40Z, so the freeze came 38 s before the campaign started.
 - The `campaign_start.code_identity` is `{sha: 54911b66…, dirty: False}`.
 - The shakedown scores (91/91 both arms) were unsealed and read before the freeze (`shake-scores.md` was written at 02:52Z). That is permitted, because the shakedown is unscored and the quality estimand came from the handoff rather than the operator. It does mean the operator knew the quality measure saturated before freezing.

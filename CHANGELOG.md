@@ -3,6 +3,17 @@
 Versions follow the marketplace manifest. Each release records the private source commit it was
 built from, so any published file can be traced back to the revision that produced it.
 
+## 0.4.1 — 2026-12-20
+
+Content-only release; no plugin changes (`session-lifecycle` and `agent-waits` still declare 0.3.0,
+`bug-ledger` 0.1.0). The published `autobuild` post's data files carried time-zone details (a local
+zone name and three numeric UTC offsets); they are reworded to UTC or "local time", and the release
+leak gate now blocks every US time-zone name and offset so none can be added again. The v0.4.0 tag is
+not moved.
+
+The README now links to the project blog on the repo's GitHub Pages site.
+The `bug-ledger` post's title and subtitle now introduce the ledger: what it is and why it exists.
+
 ## 0.4.0 — 2026-12-20
 
 The marketplace gains a third plugin, and `autobuild` is gone: 0.4.0 is the first release without it
