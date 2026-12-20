@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run data</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1c1c1e;--mut:#5c5c63;--line:#d8d8de;--link:#0b5cad}
+@media (prefers-color-scheme:dark){:root{--bg:#16161a;--fg:#e8e8ec;--mut:#a0a0aa;--line:#34343c;--link:#7db4f0}}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.6rem;margin-bottom:.3rem}h2{font-size:1.1rem;margin-top:2rem;border-bottom:1px solid var(--line);padding-bottom:.2rem}
+a{color:var(--link)}li{margin:.7rem 0}code{font-family:ui-monospace,monospace}
+.p{color:var(--mut);display:block;font-size:.92rem}
+</style>
+</head>
+<body>
+<h1>Run data</h1>
+<p>Every number in the post comes from the files below. Paths, keys and host details were removed; commit hashes, campaign ids and run ids were kept so runs can be matched. In the CSVs, a blank cell means the source did not give a value. "Of 91" and "of 346" are the size of the held-out requirement list and test suite.</p>
+
+<h2>November re-run on Opus 5.5: six pre-registered pairs</h2>
+<ul>
+<li><a href="reckon-6pairs-results.md"><code>reckon-6pairs-results.md</code></a>
+<span class="p">The main result: six complete pairs of the first reckon build, with cost multiples, per-run table, leakage verdicts and disclosures. Backs the headline and Figure 3 and Table 5 in the re-run section.</span></li>
+<li><a href="reckon-6pairs-review.md"><code>reckon-6pairs-review.md</code></a>
+<span class="p">The independent reviewer's recomputation of those numbers from the raw records. Backs the claim that the six-pair figures were checked.</span></li>
+<li><a href="reckon-6pairs-preregistration.md"><code>reckon-6pairs-preregistration.md</code></a>
+<span class="p">The pre-registration, committed before the first scored run. Backs the statements about what was fixed in advance.</span></li>
+<li><a href="reckon-6pairs.csv"><code>reckon-6pairs.csv</code></a>
+<span class="p">One row per run (12): start and end, requirements and tests passed, tokens, cost at list price, time, and the final judge's verdict. Backs Figure 3 and Table 5.</span></li>
+</ul>
+
+<h2>November rehearsals and pilots</h2>
+<ul>
+<li><a href="november-reckon-rehearsals.csv"><code>november-reckon-rehearsals.csv</code></a>
+<span class="p">One row per rehearsal run (10), including the void run, the runs killed at the disk cap and the run never scored. Backs Table 5 and the rehearsal paragraphs of the re-run section.</span></li>
+<li><a href="november-pilots.csv"><code>november-pilots.csv</code></a>
+<span class="p">The single-agent quarry pilot (two attempts, four stages each) and the single-agent FeatureBench pilot (three tasks, gate result and leakage verdicts). Backs Table 6 and "The harder tasks".</span></li>
+</ul>
+
+<h2>September on Opus 5 and Sonnet 5</h2>
+<ul>
+<li><a href="september-figures-review.md"><code>september-figures-review.md</code></a>
+<span class="p">The independently reviewed September figures, with what may and may not be said from them. Backs the whole "First look: September" section.</span></li>
+<li><a href="september-swebench.csv"><code>september-swebench.csv</code></a>
+<span class="p">One row per SWE-bench run (18): the five measured pairs, the replicate runs of django 8873e8db88, and the four attempts lost to harness failures. Backs Tables 2 and 3 and Figure 2.</span></li>
+<li><a href="september-reckon.csv"><code>september-reckon.csv</code></a>
+<span class="p">The single application-build run of each arm. The single agent's figures come from a transcript record only. Backs Tables 2 and 3.</span></li>
+</ul>
+</body>
+</html>

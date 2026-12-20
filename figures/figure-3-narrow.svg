@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 402" role="img" aria-labelledby="t d">
+<title id="t">Cost multiples, six complete pairs, Opus 5.5 re-run on reckon (log scale)</title>
+<desc id="d">A dot plot on a logarithmic axis of autobuild divided by single agent, one dot per pair, six pairs, in three rows. A dashed line marks parity at 1 times; every dot lies far to its right. List-price dollars: pairs 1 to 6 are 121.147, 14.8943, 19.1828, 53.9908, 20.473, 32.2214 times, median 26.3 times; Tokens: pairs 1 to 6 are 278.011, 21.2014, 22.7287, 97.2141, 42.6204, 49.4377 times, median 46.0 times; Wall-clock time: pairs 1 to 6 are 37.6577, 8.1556, 8.1915, 20.5127, 7.3338, 11.1293 times, median 9.66 times. Each row's median is marked with a vertical bar.</desc>
+<style>
+:root{--text:#1f2328;--muted:#57606a;--grid:#d0d7de;--gridminor:#e6eaee;--axis:#6e7781;
+--auto:#0b57d0;--single:#b54708;--box:rgba(110,119,129,.12);--parity:#1f2328;--link:#6e7781}
+@media (prefers-color-scheme:dark){:root{--text:#e6edf3;--muted:#a3adb8;--grid:#30363d;--gridminor:#21262d;--axis:#8b949e;
+--auto:#6ea8fe;--single:#f0a35e;--box:rgba(139,148,158,.16);--parity:#e6edf3;--link:#8b949e}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;fill:var(--text)}
+.m{fill:var(--muted)}.b{font-weight:600}.c{text-anchor:middle}.e{text-anchor:end}.l{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.grid{stroke:var(--grid);stroke-width:1}.gm{stroke:var(--gridminor);stroke-width:1}
+.axis{stroke:var(--axis);stroke-width:1.5}
+.par{stroke:var(--parity);stroke-width:1.5;stroke-dasharray:5 3}
+.box{fill:var(--box);stroke:var(--axis);stroke-width:1.5}.dash{stroke-dasharray:5 3}.stk{fill:none;stroke:var(--axis);stroke-width:1.5;stroke-linejoin:round}
+.arr{stroke:var(--axis);stroke-width:1.5;fill:none}.ah{fill:var(--axis)}
+.link{stroke:var(--link);stroke-width:2}.med{stroke:var(--text);stroke-width:2.5}
+.da{fill:var(--auto)}.ds{fill:var(--single)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="b" x="16" y="18" >autobuild ÷ single agent, one dot per pair (n = 6)</text>
+<line class="grid" x1="41.5" y1="66" x2="41.5" y2="142"/>
+<line class="gm" x1="95.5" y1="66" x2="95.5" y2="142"/>
+<line class="grid" x1="154.7" y1="66" x2="154.7" y2="142"/>
+<line class="gm" x1="208.7" y1="66" x2="208.7" y2="142"/>
+<line class="grid" x1="267.9" y1="66" x2="267.9" y2="142"/>
+<line class="gm" x1="321.9" y1="66" x2="321.9" y2="142"/>
+<line class="par" x1="41.5" y1="66" x2="41.5" y2="142"/>
+<line class="grid" x1="41.5" y1="170" x2="41.5" y2="246"/>
+<line class="gm" x1="95.5" y1="170" x2="95.5" y2="246"/>
+<line class="grid" x1="154.7" y1="170" x2="154.7" y2="246"/>
+<line class="gm" x1="208.7" y1="170" x2="208.7" y2="246"/>
+<line class="grid" x1="267.9" y1="170" x2="267.9" y2="246"/>
+<line class="gm" x1="321.9" y1="170" x2="321.9" y2="246"/>
+<line class="par" x1="41.5" y1="170" x2="41.5" y2="246"/>
+<line class="grid" x1="41.5" y1="274" x2="41.5" y2="350"/>
+<line class="gm" x1="95.5" y1="274" x2="95.5" y2="350"/>
+<line class="grid" x1="154.7" y1="274" x2="154.7" y2="350"/>
+<line class="gm" x1="208.7" y1="274" x2="208.7" y2="350"/>
+<line class="grid" x1="267.9" y1="274" x2="267.9" y2="350"/>
+<line class="gm" x1="321.9" y1="274" x2="321.9" y2="350"/>
+<line class="par" x1="41.5" y1="274" x2="41.5" y2="350"/>
+<text class="c m" x="41.5" y="372" >1×</text>
+<text class="c m" x="95.5" y="372" >3×</text>
+<text class="c m" x="154.7" y="372" >10×</text>
+<text class="c m" x="208.7" y="372" >30×</text>
+<text class="c m" x="267.9" y="372" >100×</text>
+<text class="c m" x="321.9" y="372" >300×</text>
+<line class="axis" x1="24" y1="356" x2="336" y2="356"/>
+<text class="b l" x="16" y="58" >List-price dollars</text>
+<text class="e m" x="344" y="58" >range 14.9× to 121×</text>
+<line class="med" x1="202.3" y1="80" x2="202.3" y2="140"/>
+<text class="c b" x="202.3" y="74" >median 26.3×</text>
+<circle class="da" cx="277.3" cy="110" r="5.2"/>
+<circle class="da" cx="174.3" cy="110" r="5.2"/>
+<circle class="da" cx="186.7" cy="110" r="5.2"/>
+<circle class="da" cx="237.6" cy="110" r="5.2"/>
+<circle class="da" cx="189.9" cy="99" r="5.2"/>
+<circle class="da" cx="212.2" cy="110" r="5.2"/>
+<text class="b l" x="16" y="162" >Tokens</text>
+<text class="e m" x="344" y="162" >range 21.2× to 278×</text>
+<line class="med" x1="229.7" y1="184" x2="229.7" y2="244"/>
+<text class="c b" x="229.7" y="178" >median 46.0×</text>
+<circle class="da" cx="318.1" cy="214" r="5.2"/>
+<circle class="da" cx="191.6" cy="214" r="5.2"/>
+<circle class="da" cx="195.1" cy="203" r="5.2"/>
+<circle class="da" cx="266.5" cy="214" r="5.2"/>
+<circle class="da" cx="226.0" cy="214" r="5.2"/>
+<circle class="da" cx="233.2" cy="203" r="5.2"/>
+<text class="b l" x="16" y="266" >Wall-clock time</text>
+<text class="e m" x="344" y="266" >range 7.33× to 37.7×</text>
+<line class="med" x1="153.0" y1="288" x2="153.0" y2="348"/>
+<text class="c b" x="153" y="282" >median 9.66×</text>
+<circle class="da" cx="219.9" cy="318" r="5.2"/>
+<circle class="da" cx="144.7" cy="307" r="5.2"/>
+<circle class="da" cx="144.9" cy="329" r="5.2"/>
+<circle class="da" cx="190.0" cy="318" r="5.2"/>
+<circle class="da" cx="139.5" cy="318" r="5.2"/>
+<circle class="da" cx="160.0" cy="318" r="5.2"/>
+<text class="m" x="46.53" y="392" >dashed line: 1×, parity (no cost difference)</text>
+</svg>

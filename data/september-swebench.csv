@@ -1,0 +1,19 @@
+task,arm,score,tokens,list_usd,review_ran,status,note
+pytest 6aa6188a41,autobuild,1.00,4488709,1.581,no,measured pair,
+pytest 6aa6188a41,single agent,1.00,911886,1.016,n/a,measured pair,
+django 23ec619534,autobuild,1.00,205808283,52.529,yes,measured pair,
+django 23ec619534,single agent,1.00,1271343,1.360,n/a,measured pair,
+django 70695700fc,autobuild,1.00,22753104,13.863,yes,measured pair,
+django 70695700fc,single agent,1.00,557078,0.690,n/a,measured pair,
+django 8873e8db88,autobuild,1.00,4013466,1.509,no,measured pair,
+django 8873e8db88,single agent,1.00,319794,0.427,n/a,measured pair,
+sympy 4ce41a2657,autobuild,0.75,4893990,1.865,no,measured pair,
+sympy 4ce41a2657,single agent,0.75,1173995,1.384,n/a,measured pair,
+django 8873e8db88,autobuild,resolved,115012639,33.352,yes,replicate: 2026-09-10 pilot,31 subagents
+django 8873e8db88,single agent,resolved,987638,1.019,n/a,replicate: 2026-09-10 pilot,
+django 8873e8db88,autobuild,resolved,14869095,8.821,yes,replicate: 2026-09-18 readiness comparison,16 subagents
+django 8873e8db88,single agent,resolved,381976,0.464,n/a,replicate: 2026-09-18 readiness comparison,
+"pytest 6aa6188a41 (first attempt, retried and recorded)",autobuild,not scored,6213375,2.31,not recorded,"failed attempt: agent finished, harness crashed afterwards; in no figure",3 subagents; agent time 574 s
+pytest 5d5c723891 attempt a,autobuild,not scored,38890633,23.99,not recorded,"failed attempt: agent finished, harness crashed afterwards; in no figure",28 subagents; agent time 4207 s
+pytest 5d5c723891 attempt b,autobuild,not scored,37416630,22.89,not recorded,"failed attempt: agent finished, harness crashed afterwards; in no figure",35 subagents; agent time 3532 s
+pytest 5d5c723891 attempt c (excluded),autobuild,not scored,167330541,49.73,not recorded,"failed attempt: agent finished, harness crashed afterwards; in no figure",30 subagents; agent time 4065 s
