@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 838" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 821" role="img" aria-labelledby="t d">
 <title id="t">A single agent versus autobuild</title>
 <desc id="d">Two lanes. Top lane, single agent: a request goes into one edit-and-test loop, then done. Bottom lane, autobuild: an optional design stage where critics review the plan (dashed, run by the harness before every re-run build and not run in September); planning, which cuts the work into file-disjoint units; parallel builders, one git worktree each, on Sonnet or Opus; review by six lenses plus one skeptic per acceptance criterion; and judging, with per-unit judges, a drift audit and a final judge holding the original request word for word, all on Opus. An incomplete verdict sends the work back to the builders, up to two remediation rounds, then stuck. Stages drawn as stacked boxes start several subagents.</desc>
 <style>
@@ -69,9 +69,8 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Aria
 <text class="m" x="16" y="686" >then “stuck”.</text>
 <text class="m" x="16" y="707" >Stacked boxes start several subagents. Dashed: the</text>
 <text class="m" x="16" y="724" >design skill, three critics and then one more per</text>
-<text class="m" x="16" y="741" >revision (6 to 8 critics in the re-run). The harness</text>
-<text class="m" x="16" y="758" >ran it before every re-run build; no September run</text>
-<text class="m" x="16" y="775" >used it.</text>
-<text class="m" x="16" y="796" >Review: six lenses, plus one skeptic per acceptance</text>
-<text class="m" x="16" y="813" >criterion.</text>
+<text class="m" x="16" y="741" >revision. The harness ran it before every re-run</text>
+<text class="m" x="16" y="758" >build; no September run used it.</text>
+<text class="m" x="16" y="779" >Review: six lenses, plus one skeptic per acceptance</text>
+<text class="m" x="16" y="796" >criterion.</text>
 </svg>

@@ -72,7 +72,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Aria
 <path class="arr" d="M660,182 H678" marker-end="url(#ah)"/>
 <path class="arr" d="M604.0,234 V264 H340.0 V244" marker-end="url(#ah)"/>
 <text class="c m" x="472" y="282" >incomplete: back to the builders, at most 2 remediation rounds, then “stuck”</text>
-<text class="m" x="20" y="316" >Stacked boxes start several subagents. Dashed: the design skill, three critics and then one more per revision (6 to 8</text>
-<text class="m" x="20" y="333" >critics in the re-run). The harness ran it before every re-run build; no September run used it.</text>
+<text class="m" x="20" y="316" >Stacked boxes start several subagents. Dashed: the design skill, three critics and then one more per revision. The</text>
+<text class="m" x="20" y="333" >harness ran it before every re-run build; no September run used it.</text>
 <text class="m" x="20" y="354" >Review: six lenses, plus one skeptic per acceptance criterion.</text>
 </svg>

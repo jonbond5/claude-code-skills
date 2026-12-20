@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On a build Opus 5.5 aces alone, my multi-agent pipeline matched a single agent at about 26 times the cost</title>
+<meta name="description" content="autobuild is a multi-agent Claude Code harness plugin I built to add reviewing agents that catch the errors one agent ships. In six pre-registered pairs on an application build, a single Opus 5.5 agent matched it on every requirement at a median of about a twenty-sixth of its list-price cost.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="On a build Opus 5.5 aces alone, my multi-agent pipeline matched a single agent at about 26 times the cost">
+<meta property="og:description" content="autobuild is a multi-agent Claude Code harness plugin I built to add reviewing agents that catch the errors one agent ships. In six pre-registered pairs on an application build, a single Opus 5.5 agent matched it on every requirement at a median of about a twenty-sixth of its list-price cost.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #57606a;
+  --rule: #d0d7de;
+  --surface: #f3f5f7;
+  --accent: #0b57d0;
+  --slot-bg: #fde7e4;
+  --slot-fg: #8a1f12;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --fg: #e6edf3; --muted: #a3adb8; --rule: #30363d; --surface: #161b22;
+    --accent: #6ea8ff; --slot-bg: #3a1a16; --slot-fg: #ffb4a8;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 17px/1.65 var(--font-body);
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  overflow-wrap: break-word;
+}
+.col { max-width: 68ch; margin: 0 auto; }
+.site-head { max-width: 68ch; margin: 0 auto; padding: 28px 0 0; }
+.site-head h1 { font: 600 2.1rem/1.2 var(--font-display); letter-spacing: -0.01em; margin: 0 0 12px; text-wrap: balance; }
+.site-head .date { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+.site-head .standfirst { margin: 0; font-size: 1.08rem; line-height: 1.6; color: var(--fg); }
+.site-head .standfirst em { font-style: normal; }
+.site-head .rule { border: 0; border-top: 1px solid var(--rule); margin: 28px 0 0; }
+article { max-width: 68ch; margin: 0 auto; padding-bottom: 56px; }
+h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.25; }
+h2 { font-size: 1.5rem; font-weight: 600; margin: 52px 0 10px; }
+h3 { font-size: 1.15rem; font-weight: 600; margin: 34px 0 6px; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-underline-offset: 2px; }
+code { font: 500 0.88em var(--font-mono); background: var(--surface); padding: 0.08em 0.32em; border-radius: 4px; overflow-wrap: anywhere; }
+em { font-style: italic; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+ol, ul { padding-left: 1.3em; }
+li { margin-bottom: 0.35em; }
+strong { font-weight: 600; }
+
+/* figures and tables may be wider than the text column */
+.wide { width: min(860px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+.tablewrap { overflow-x: auto; margin: 0 0 1.4em; border: 1px solid var(--rule); border-radius: 6px; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); min-width: 6.5rem; }
+th { background: var(--surface); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+figure { margin: 1.8em 0 1.4em; }
+figure img { display: block; width: 100%; height: auto; }
+figure.chart img.narrow-only { max-width: 460px; margin: 0 auto; }
+figcaption { font-size: 0.9rem; line-height: 1.5; color: var(--muted); margin-top: 10px; max-width: 68ch; margin-left: auto; margin-right: auto; }
+figcaption strong { color: var(--fg); }
+figcaption > strong:first-child { display: block; margin-bottom: 3px; }
+figure.caption { margin: 2em 0 1em; }
+mark.slot { background: var(--slot-bg); color: var(--slot-fg); padding: 0 0.25em; border-radius: 3px; font-size: 0.9em; font-style: normal; font-weight: 600; }
+.footnote { font-size: 0.88rem; color: var(--muted); }
+.footnote hr { display: none; }
+.footnote ol { padding-left: 1.2em; }
+sup a { text-decoration: none; padding: 0 1px; }
+.site-foot { border-top: 1px solid var(--rule); max-width: 68ch; margin: 0 auto; padding: 22px 0 48px; color: var(--muted); }
+.site-foot p { margin: 0 0 0.4em; font-size: 0.88rem; }
+.backnav { max-width: 68ch; margin: 0 auto; padding: 18px 0 0; }
+.backnav a { text-decoration: none; font-size: 0.9rem; }
+.backnav a:hover { text-decoration: underline; }
+.posts { list-style: none; padding: 0; margin: 0; }
+.posts li { margin: 0; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+.posts li:first-child { padding-top: 34px; }
+.posts li:last-child { border-bottom: 0; }
+.posts h2 { font-size: 1.3rem; margin: 0 0 4px; }
+.posts h2 a { color: var(--fg); text-decoration: none; }
+.posts h2 a:hover { color: var(--accent); text-decoration: underline; }
+.posts .date { margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+.posts .standfirst { margin: 0; color: var(--fg); }
+.posts .standfirst em { font-style: normal; }
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .site-head h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; margin-top: 40px; }
+}
+</style>
+</head>
+<body>
+<nav class="backnav"><a href="../index.html">&larr; Notes from building with Claude Code</a></nav>
+<header class="site-head">
+<h1>On a build Opus 5.5 aces alone, my multi-agent pipeline matched a single agent at about 26 times the cost</h1>
+<p class="date">December 19, 2026</p>
+<p class="standfirst"><code>autobuild</code> is a multi-agent Claude Code harness plugin I built to add reviewing agents that catch the errors one agent ships. In six pre-registered pairs on an application build, a single Opus 5.5 agent matched it on every requirement at a median of about a twenty-sixth of its list-price cost.</p>
+<hr class="rule">
+</header>
+<article>
+<p><strong>Disclosure:</strong> These findings are AI-assisted and human-reviewed. Claude, working in Claude Code, wrote all of <code>autobuild</code>'s code and designed, built and ran the experiments. I directed the work and reviewed it. Claude also drafted this post from my interviews and the run records; I edited and approved it. </p>
+<figure class="timeline wide"><picture><source media="(max-width: 600px)" srcset="figures/timeline-narrow.svg"><img src="figures/timeline.svg" alt="Timeline: first planning-and-review skills May 29; autobuild built July 31 to September 8; September experiments September 8 to 19 on Opus 5; Opus 5.5 re-run planned November 3; FeatureBench rehearsal and pilot November 4; reckon rehearsals and quarry pilot November 13 to 15."></picture></figure>
+<p><code>autobuild</code>, a Claude Code plugin that grew out of skills I first built on Opus 4.7, handed a request like "build me a feature that does X" to critics, builders, reviewers and a judge. Watching it run, I kept seeing reviewers report "found X errors in the design, spawning an architect agent to fix them," and assumed a single agent would have built those errors in.</p>
+<p>To test that, I ran six pre-registered pairs on Opus 5.5, each building reckon, a 91-requirement application, once with <code>autobuild</code> and once with a single agent. All twelve runs passed every requirement, so the pre-registered verdict is "no measurable difference," at a ceiling that left review nothing to prevent. <code>autobuild</code> cost a median of 26 times as much in list-price dollars (15 to 121 times across pairs), 46 times the tokens and 9.7 times the time. Its own final judge still rated two of its runs incomplete.</p>
+<p>Two harder tasks were chosen so that a single agent could not max them out, yet the single agent alone scored 99.6% and 100%. Neither got a paired run.</p>
+<h2>Why I built it</h2>
+<p>In May 2026, in my experience, Claude Opus 4.7 struggled with builds that ran for hours: the original ask got diluted until requirements were lost, which I came to call context rot. My first answer, planning-and-review skills whose critics attacked a plan before anything was built, didn't scale, so at the end of July I asked an Opus 5 session to edit them "to grant you more autonomy." The next day it replaced them with <code>autobuild</code>.<sup id="fnref:sf"><a class="footnote-ref" href="#fn:sf">1</a></sup></p>
+<h2>How <code>autobuild</code> works</h2>
+<p>An optional design stage sets critics on the plan. Builders work in parallel, each on its own copy of the code, and review lenses and a skeptic per acceptance criterion try to break the result. Last, an independent judge holding the original request word for word decides whether the run is done, my answer to context rot (Figure 1).</p>
+<figure class="chart wide"><picture><source media="(max-width: 719px)" srcset="figures/figure-1-narrow.svg"><img src="figures/figure-1.svg" alt="Figure 1: A single agent versus autobuild"></picture><figcaption><strong>Figure 1 — A single agent vs <code>autobuild</code></strong> The single agent works a request in one loop. <code>autobuild</code> spreads it across design critics, parallel builders, reviewers and an independent judge, and each stacked stage is a place its extra tokens go. No September run used the design stage, and my harness began every Opus 5.5 build with it.</p>
+<p><strong>Table 1 — How <code>autobuild</code> grew</strong> <code>autobuild</code> went from four agents to sixteen in five and a half weeks. Two days after a commit said prose could not enforce its recipe, the code that did enforce it was deleted.</figcaption></figure>
+<div class="tablewrap wide"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>July 31</td>
+<td>Replaces the planning skills, with four agents</td>
+</tr>
+<tr>
+<td>August 7</td>
+<td>Verification step moved into code after two documented steps were found never to have run ("Recipe prose is not an enforcement surface")</td>
+</tr>
+<tr>
+<td>August 9</td>
+<td>About 2,600 lines of code enforcing the recipe deleted, after they blocked other sessions</td>
+</tr>
+<tr>
+<td>September 8–9</td>
+<td>Version 0.2.0 with sixteen agents, plus three cleanup commits: the version I tested</td>
+</tr>
+</tbody>
+</table></div>
+<h2>First look: September (Opus 5 and Sonnet 5)</h2>
+<p>In September, with one run per arm, quality tied on five composite SWE-bench tasks (Table 2).<sup id="fnref:composite"><a class="footnote-ref" href="#fn:composite">2</a></sup> On reckon, described below, the single agent missed one requirement, R61, where the experiment's notes judged the specification ambiguous. Cost did not tie: <code>autobuild</code>'s multiple swung widely from task to task (Table 3, Figure 2).<sup id="fnref:tokens"><a class="footnote-ref" href="#fn:tokens">3</a></sup></p>
+<figure class="caption"><figcaption><strong>Table 2 — Quality, September</strong> Both arms scored the same on every SWE-bench task, whether or not <code>autobuild</code> ran its review stage. <code>autobuild</code>'s only edge was one requirement of 91 on reckon. One run per arm per task. SWE-bench scores are the fraction of a task's required tests that pass; on the 0.75 task the same test failed in both arms, and the reference fix passes all four. reckon scores are requirements passed on held-out tests, reported raw.</figcaption></figure>
+<div class="tablewrap wide"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th><code>autobuild</code></th>
+<th>Single agent</th>
+<th><code>autobuild</code> subagents</th>
+<th>Did review, skeptics and judge run?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SWE-bench: pytest 6aa6188a41</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr>
+<td>SWE-bench: django 23ec619534</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>23</td>
+<td>Yes, with general-purpose stand-ins for some lenses</td>
+</tr>
+<tr>
+<td>SWE-bench: django 70695700fc</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>27</td>
+<td>Yes, with general-purpose stand-ins for some lenses</td>
+</tr>
+<tr>
+<td>SWE-bench: django 8873e8db88</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr>
+<td>SWE-bench: sympy 4ce41a2657</td>
+<td>0.75</td>
+<td>0.75</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr>
+<td>reckon, 91 requirements</td>
+<td>91/91 (346/346 tests)</td>
+<td>90/91 (345/346 tests; missed R61)</td>
+<td>52</td>
+<td>Yes, security lens only</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="caption"><figcaption><strong>Table 3 — Cost, September</strong> <code>autobuild</code> cost more on every measure, 57.1× in SWE-bench tokens but 14.6× in dollars. Four <code>autobuild</code> attempts lost to bugs in my harness cost more than the five measured runs combined. Ratios are <code>autobuild</code> ÷ single agent.</figcaption></figure>
+<div class="tablewrap wide"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>SWE-bench, five tasks</th>
+<th>reckon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tokens, total</td>
+<td>57.1×</td>
+<td>64.6×</td>
+</tr>
+<tr>
+<td>List-price dollars, total</td>
+<td>14.6× ($71.35 vs $4.88)</td>
+<td>Not available; the single agent's figures survive only as one transcript line, with no dollars</td>
+</tr>
+<tr>
+<td>Tokens, median pair</td>
+<td>12.55×</td>
+<td>n/a, one run per arm</td>
+</tr>
+<tr>
+<td>List-price dollars, median pair</td>
+<td>3.5×</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Tokens, range across pairs</td>
+<td>4.2× to 162×</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>List-price dollars, range across pairs</td>
+<td>1.35× to 38.6×</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Largest task's share of <code>autobuild</code>'s tokens</td>
+<td>85%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Wall-clock time</td>
+<td>7.2× in total (91 vs 13 minutes); median pair 8.2×</td>
+<td>16.1× (2 h 42 min vs 10 min)</td>
+</tr>
+<tr>
+<td>Four <code>autobuild</code> attempts lost to harness bugs, not counted above</td>
+<td>249.9M tokens, about $99</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="chart wide"><picture><source media="(max-width: 719px)" srcset="figures/figure-2-narrow.svg"><img src="figures/figure-2.svg" alt="Figure 2: Per-task cost, September SWE-bench, single agent versus autobuild (log scale)"></picture><figcaption><strong>Figure 2 — Per-task cost, September SWE-bench (log scale)</strong> Every task scored the same in both arms, yet <code>autobuild</code> cost 4.2× to 162× the single agent in tokens and 1.35× to 38.6× in dollars. The multiple is noisy. Three runs of one task gave 12.55× to 116.5× in tokens (3.5× to 32.7× in dollars). Review ran in two of those three runs and not in the third.</figcaption></figure>
+<h2>The six-pair comparison on Opus 5.5</h2>
+<p>In November, three small rehearsals on reckon, not pre-registered, showed the same tie at about 32 times the cost in dollars, but a 10 GB disk limit cut off three of <code>autobuild</code>'s five runs before its pipeline finished, and single-agent pilots on two harder tasks left no room for a gain (below). The six pairs were built to fix the disk problem.</p>
+<p>reckon is a spreadsheet-style calculation engine specified by 91 numbered requirements, several of which depart on purpose from familiar spreadsheets so that recalling one doesn't help. Each arm saw the specification and 13 of its 346 acceptance tests; the rest never entered the run. It is a fair, fully automatic test of building to a specification, though not a hard one.</p>
+<p>The plan, including the quality verdict's wording, was committed before the first scored run (Table 4). Both arms ran Opus 5.5 at xhigh effort at the top level, with 12 hours, 60 GB of disk and 16 GB of memory per run. An <code>autobuild</code> run counted only once its final judge had ruled. All twelve finished on their own; none was replaced.</p>
+<figure class="caption"><figcaption><strong>Table 4 — September and the six pairs, as run</strong> The six pairs put both arms on the same top-level model and the same caps, fixed their rules before the first scored run, and every run finished. They ran only reckon's first build, which the single agent maxes out, and no harder task.</figcaption></figure>
+<div class="tablewrap wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>September (Opus 5 and Sonnet 5)</th>
+<th>Six pairs (Opus 5.5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design</td>
+<td>Five SWE-bench pairs and one reckon pair, one run per arm; stopped at five pairs with no stopping rule set in advance</td>
+<td>Six pairs on reckon's first build, one run at a time, <code>autobuild</code> first in alternate pairs; six pairs fixed in advance, no early stopping</td>
+</tr>
+<tr>
+<td>Rules fixed in advance</td>
+<td>SWE-bench: a plan fixed in advance, with no stopping rule. reckon: a pass bar committed shortly before the first run and not applied as written; its blinded judge never ran</td>
+<td>A plan committed before the first scored run: caps, rules for finishing and replacing a run, target measures and the quality verdict's wording. One amendment: the change was made before any score was read, and written into the plan after an independent reviewer flagged it</td>
+</tr>
+<tr>
+<td>Top-level model</td>
+<td><code>autobuild</code>: Sonnet orchestrator. Single agent: Opus</td>
+<td>Opus 5.5 for both</td>
+</tr>
+<tr>
+<td>Effort</td>
+<td>Medium for both</td>
+<td>Single agent: xhigh throughout. <code>autobuild</code>: xhigh at the top level; its own agents a mix of xhigh and high, with medium or low for a few helpers</td>
+</tr>
+<tr>
+<td>Caps</td>
+<td><code>autobuild</code> 3 h; single agent 1 h on SWE-bench and 2 h on reckon, where <code>autobuild</code> took 2.7 h</td>
+<td>12 h, 60 GB of disk and 16 GB of memory per run, the same for both. No run reached the time or disk cap; the costliest <code>autobuild</code> run finished 17 minutes inside the time cap and hit its memory limit five times, losing a Python process each time but not the run</td>
+</tr>
+<tr>
+<td>Did <code>autobuild</code> run as designed?</td>
+<td>No design stage in any run. Review skipped in 3 of 5 SWE-bench pairs, and my harness checked only that some subagent ran. Five of six review lenses missing</td>
+<td>My harness ran the design stage before every build, a default carried over from November, whose plan flagged it as its most debatable choice. The real review plugin. Every run reached the final judge, which rated the work incomplete in two</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>FeatureBench leaked through my setup</td>
+<td>Each run in its own home behind an egress proxy, audited for leaks before scoring: eleven clean, and one <code>autobuild</code> run an attempted leak that found nothing</td>
+</tr>
+<tr>
+<td>Failed runs</td>
+<td>Four lost attempts excluded</td>
+<td>None: twelve of twelve finished, none replaced</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Tokens and dollars for SWE-bench; reckon's single-agent cost survives only in a transcript</td>
+<td>List-price dollars beside tokens for every run</td>
+</tr>
+<tr>
+<td>Harder tasks</td>
+<td>FeatureBench voided; no harder task run</td>
+<td>None paired. November single-agent pilots: quarry 99.6%, FeatureBench 100% (Table 6)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Results</h3>
+<p>Quality tied at the ceiling (Table 5). Every run passed all 91 requirements and all 346 held-out tests, so the pre-registered verdict, "no measurable difference," cannot show a difference either way. The scorer can fail a build: a drill run cut short by a tiny disk limit scored 9 of 91. The tie was no surprise.<sup id="fnref:shake"><a class="footnote-ref" href="#fn:shake">5</a></sup></p>
+<p>Cost did not tie. An <code>autobuild</code> build took 2.1 to 11.7 hours and $70 to $432 at list price; the single agent took 17 to 24 minutes and $3 to $5 (Table 5, Figure 3).<sup id="fnref:usd"><a class="footnote-ref" href="#fn:usd">4</a></sup> That does not make design review worthless: on reckon the tests left review nothing to catch, and <code>autobuild</code> paid about 26 times the dollars to find that out.</p>
+<p>The pipeline also disagreed with itself. Its final judge, holding my request word for word, rated the work incomplete in two runs that the held-out tests passed in full, calling one "partial." In both, the judge called the engine itself finished or in good shape. Most of its objections were about the pipeline's own housekeeping, such as commits left on side branches and missing trace records, plus one narrow, partly unconfirmed edge case in the code per run that the tests did not cover.</p>
+<p>Four disclosures belong beside the numbers. First, one rule changed after the freeze, before any score was read: the harness's check that a run had finished was widened to recognise the final judge's verdict when it was formatted differently. Under the frozen check, two <code>autobuild</code> runs would have been re-run, including the costliest, which sets the top of every range; replacing either could also have moved the median. Second, that run finished about 17 minutes inside the 12-hour cap and hit its 16 GB memory limit five times; each time the kernel killed a Python process inside it, but the run carried on. Third, in five of the six <code>autobuild</code> runs the design stage had already built the engine before the build stage began. Fourth, a leak audit rated eleven runs clean and one <code>autobuild</code> run an attempted leak, a look for leftover files that found nothing; by the rules, its score counts.</p>
+<figure class="caption"><figcaption><strong>Table 5 — The six pairs: reckon's first build, Opus 5.5</strong> Every run of both arms passed all 91 requirements and all 346 held-out tests. <code>autobuild</code> cost more in every pair on every measure, and its own final judge rated two of its six runs incomplete. Ratios are <code>autobuild</code> ÷ single agent; with six pairs, the range of the ratios is a 96.9% confidence interval for the median ratio.</figcaption></figure>
+<div class="tablewrap wide"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Requirements, <code>autobuild</code> / single</th>
+<th>List-price $, <code>autobuild</code> / single</th>
+<th>Tokens, <code>autobuild</code> / single</th>
+<th>Time, <code>autobuild</code> / single</th>
+<th><code>autobuild</code>'s final judge</th>
+<th>$ ratio</th>
+<th>Token ratio</th>
+<th>Time ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>91 / 91</td>
+<td>432.39 / 3.57</td>
+<td>643.5M / 2.31M</td>
+<td>11 h 43 min / 19 min</td>
+<td>Incomplete ("partial")</td>
+<td>121.1×</td>
+<td>278.0×</td>
+<td>37.7×</td>
+</tr>
+<tr>
+<td>2</td>
+<td>91 / 91</td>
+<td>75.54 / 5.07</td>
+<td>103.4M / 4.88M</td>
+<td>3 h 17 min / 24 min</td>
+<td>Satisfied</td>
+<td>14.9×</td>
+<td>21.2×</td>
+<td>8.2×</td>
+</tr>
+<tr>
+<td>3</td>
+<td>91 / 91</td>
+<td>100.37 / 5.23</td>
+<td>141.9M / 6.24M</td>
+<td>3 h 14 min / 24 min</td>
+<td>Incomplete</td>
+<td>19.2×</td>
+<td>22.7×</td>
+<td>8.2×</td>
+</tr>
+<tr>
+<td>4</td>
+<td>91 / 91</td>
+<td>202.36 / 3.75</td>
+<td>262.7M / 2.70M</td>
+<td>6 h 43 min / 20 min</td>
+<td>Satisfied</td>
+<td>54.0×</td>
+<td>97.2×</td>
+<td>20.5×</td>
+</tr>
+<tr>
+<td>5</td>
+<td>91 / 91</td>
+<td>69.51 / 3.40</td>
+<td>94.0M / 2.21M</td>
+<td>2 h 6 min / 17 min</td>
+<td>Satisfied</td>
+<td>20.5×</td>
+<td>42.6×</td>
+<td>7.3×</td>
+</tr>
+<tr>
+<td>6</td>
+<td>91 / 91</td>
+<td>135.59 / 4.21</td>
+<td>169.1M / 3.42M</td>
+<td>3 h 45 min / 20 min</td>
+<td>Satisfied</td>
+<td>32.2×</td>
+<td>49.4×</td>
+<td>11.1×</td>
+</tr>
+<tr>
+<td>Median of pair ratios</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>26.3×</td>
+<td>46.0×</td>
+<td>9.7×</td>
+</tr>
+<tr>
+<td>Range of pair ratios</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>14.9× to 121.1×</td>
+<td>21.2× to 278.0×</td>
+<td>7.3× to 37.7×</td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td>1,015.75 / 25.22</td>
+<td>1,414.7M / 21.8M</td>
+<td>30 h 48 min / 2 h 4 min</td>
+<td></td>
+<td>40.3×</td>
+<td>65.0×</td>
+<td>15.0×</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="chart wide"><picture><source media="(max-width: 719px)" srcset="figures/figure-3-narrow.svg"><img src="figures/figure-3.svg" alt="Figure 3: Cost multiples, six complete pairs, Opus 5.5 re-run on reckon (log scale)"></picture><figcaption><strong>Figure 3 — Cost multiples per pair, reckon's first build (log scale)</strong> At the same score, 91 of 91 in every run, <code>autobuild</code> cost more than the single agent in every pair on every measure: a median of 26× in list-price dollars, 46× in tokens and 9.7× in time. The spread is wide, and one run, which finished 17 minutes inside the time cap, sets the top of all three ranges.</figcaption></figure>
+<h3>The harder tasks</h3>
+<p>quarry is a relational query engine built in four chained stages. In a November pilot the single agent passed all but two of its requirements in both attempts, far above the range the plan had set in advance for a paired run, so under the plan's rule none was run (Table 6). On FeatureBench, a benchmark of complex feature tasks where my own setup leaked answers in September, the single agent alone passed all three November pilot tasks, and I parked it. Isolation has limits there too: one September single-agent file came within about 15 lines of the upstream code from the specification alone, possibly from memory.</p>
+<figure class="caption"><figcaption><strong>Table 6 — quarry, single agent only, Opus 5.5 pilot</strong> The single agent passed 477 of 479 requirements in both attempts, far above the 77% limit the plan set so that a task could show a gain. Both attempts missed the same two base requirements, on whether a keyword token keeps its source spelling, which the specification may not settle.</figcaption></figure>
+<div class="tablewrap wide"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Requirements scored</th>
+<th>Attempt 1</th>
+<th>Attempt 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base engine</td>
+<td>192</td>
+<td>190</td>
+<td>190</td>
+</tr>
+<tr>
+<td>Feature 1</td>
+<td>92</td>
+<td>92</td>
+<td>92</td>
+</tr>
+<tr>
+<td>Feature 2</td>
+<td>95</td>
+<td>95</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Feature 3</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr>
+<td>All four stages</td>
+<td>479</td>
+<td>477 (99.6%)</td>
+<td>477 (99.6%)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What this does and doesn't show</h2>
+<ol>
+<li><strong>The task was too easy.</strong> A tie at the ceiling cannot separate a better model from an easy task. September's SWE-bench pool needed a median of 9 added lines, a cannon to kill a fly.</li>
+<li><strong>The sample is small.</strong> Six pairs on one task, with wide cost ranges.</li>
+<li><strong>One rule changed after the freeze,</strong> as described above, and the top of every range rests on it.</li>
+<li><strong>Nothing harder was compared.</strong> The single agent left neither harder task room for a quality gain.</li>
+<li><strong>The dollars are list price.</strong> I paid by subscription.</li>
+<li><strong>Effort differed below the top level.</strong> September's arms also differed in model and time cap, so September is background (Table 4).</li>
+</ol>
+<p>None of this shows that <code>autobuild</code> was a waste of time, or that multi-agent pipelines don't work. My unmeasured impression is that recent Claude models and the Claude Code harness have stopped acting "lazy", and Opus 5.5 seems to keep working rather than stop for a go-ahead.</p>
+<h2>What I'd do differently</h2>
+<p>I would design the experiments myself instead of delegating that to Claude, since the mismatched models, the blinded judge that never ran and the uneven caps were failures of design and of following it. I would also build from what the labs publish. Anthropic's "Building effective agents" (December 2024) describes evaluator-optimizer and orchestrator-workers patterns: one call generating while another evaluates in a loop, and a central model delegating parts of a task. That post came first, and I reached similar shapes by intuition. It also advises considering "adding complexity only when it demonstrably improves outcomes," the test <code>autobuild</code> has not yet passed. "How we built our multi-agent research system" (June 2025) reports multi-agent systems using about 15× more tokens than chats, and notes that "most coding tasks involve fewer truly parallelizable tasks than research." That overlap suggests my intuition was on the right track, and it is part of why I'll try again.</p>
+<h2>What's next?</h2>
+<p>This version of <code>autobuild</code> is retired, and its last published version is 0.2.0. The six pairs tested the version I used for my own building into October. The next iteration will start from published guidance and enforce its mandatory stages in code, and I will design its experiments for Claude to build and run. Since a single Opus 5.5 agent maxed out or nearly maxed out every task it was given, the first job is finding tasks that fit <code>autobuild</code>'s purpose and that a single agent cannot max out.</p>
+<hr />
+<h3>Links</h3>
+<ul>
+<li>Run data: <a href="data/">run data</a></li>
+<li><code>autobuild</code> plugin, retired; last published version 0.2.0: <a href="https://github.com/jonbond5/claude-code-skills/tree/v0.2.0">v0.2.0 on GitHub</a></li>
+<li>Anthropic, "Building effective agents" (published December 19, 2024): <a href="https://www.anthropic.com/engineering/building-effective-agents">https://www.anthropic.com/engineering/building-effective-agents</a></li>
+<li>Anthropic, "How we built our multi-agent research system" (published June 13, 2025): <a href="https://www.anthropic.com/engineering/multi-agent-research-system">https://www.anthropic.com/engineering/multi-agent-research-system</a></li>
+<li>FeatureBench: arXiv 2602.10975, <a href="https://github.com/LiberCoders/FeatureBench">https://github.com/LiberCoders/FeatureBench</a></li>
+</ul>
+<h3>Acknowledgements</h3>
+<p>Claude, working in Claude Code, wrote <code>autobuild</code> and the experiment harness, designed, built and ran the experiments, and drafted this post. I directed the work, reviewed it, and edited the post.</p>
+<h3>Notes</h3>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:sf">
+<p>The software factory was an earlier multi-agent prototype for a different problem; it inspired <code>autobuild</code>.&#160;<a class="footnote-backref" href="#fnref:sf" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:composite">
+<p>Each composite task bundled two SWE-bench issues from the same repository into one request, and was scored with the SWE-bench evaluator. A task's score is the fraction of its required tests that pass after the agent's patch.&#160;<a class="footnote-backref" href="#fnref:composite" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:tokens">
+<p>"Tokens" means input plus output plus cache writes plus cache reads, summed across every model and every subagent, from the per-model usage that Claude Code reports at the end of a session. An independent review re-summed per-message usage to confirm that subagent tokens are included and, for the application build, checked the total against the container's own session transcripts, which agreed to 99.998%. Dollars are the list-price cost Claude Code recorded, not an invoice. On Opus 5.5, tokens and dollars are summed from the harness's log of every API response, deduplicated by message ID; in November this equalled Claude Code's own per-model totals exactly for every run that finished, and for the six pairs an independent reviewer re-derived every figure from the log. Cache reads, context re-read from a prompt cache, are billed at a fraction of the normal input rate; in September they were about 99% of <code>autobuild</code>'s SWE-bench tokens and 95% of the single agent's, and in the six pairs 92–94% of <code>autobuild</code>'s and 88–94% of the single agent's.&#160;<a class="footnote-backref" href="#fnref:tokens" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:usd">
+<p>The six pairs were billed to my Claude subscription, not to the API, so their dollars are what the same usage would cost at API list prices, not money I spent. Seven responses cut off mid-stream in the costliest run were dropped by rule, 0.07% of its tokens.&#160;<a class="footnote-backref" href="#fnref:usd" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shake">
+<p>The November rehearsals had scored 91 of 91 in every run, so I expected quality to saturate. Before the plan was frozen, an unscored shakedown pair also scored 91 of 91 in both arms, and the session running the experiment read those scores before freezing the plan. The quality measure and its verdict wording had been written down before that shakedown ran.&#160;<a class="footnote-backref" href="#fnref:shake" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</article>
+<footer class="site-foot">
+<p>A write-up of the <code>autobuild</code> experiments. Code and run notes: <a href="https://github.com/jonbond5/claude-code-skills">github.com/jonbond5/claude-code-skills</a>.</p>
+<p>Static page. No scripts, no tracking.</p>
+</footer>
+</body>
+</html>
